@@ -172,7 +172,14 @@ export default function EmailSmsMarketing() {
 
       {/* cta */}
 
-      <CommonCta currentColor={3} />
+      <CommonCta
+        currentColor={3}
+        bigHeading="Ready to Turn Your Customer List Into"
+        bigHeadingItalic=" Repeat Revenue?"
+        paragraph="Get a free email and SMS audit from RivoZen. We will review your current flows, list health, and deliverability, then show you where automated messages can bring back more customers, with no long-term contract required."
+        primaryBtn="Get a Free Audit"
+        secondaryBtn="See Our Retention Work"
+      />
     </>
   );
 }
