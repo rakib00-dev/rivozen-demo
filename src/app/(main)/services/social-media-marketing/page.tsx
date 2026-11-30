@@ -40,6 +40,7 @@ export default function SocialMediaMarketing() {
         bigHeadingItalic="Audience That Buys"
         paragraph="RivoZen is a social media marketing agency that plans, creates, and manages content for ecommerce brands and local businesses. From strategy and posting to community management and reporting, we build your presence on Instagram, Facebook, and TikTok around real business goals, not just likes."
       />
+
       {/* cards section */}
       <CommonSection
         smallHeading="What we do in SMM"
@@ -49,6 +50,7 @@ export default function SocialMediaMarketing() {
         HeadingAlign="center"
         content={<Cards />}
       />
+
       {/* Selected Work */}
       <section className="px-4 py-20 md:px-6 md:py-28 ">
         <div className="mx-auto max-w-6xl bg-white p-15 rounded-2xl">
@@ -139,11 +141,14 @@ export default function SocialMediaMarketing() {
           </RevealStagger>
         </div>
       </section>
+
       {/* Process Section */}
       <CommonProcessSection
-        bigHeading="Design made easy, from brief to"
-        bigHeadingItalic=" delivery 🚚"
-        paragraph=""
+        smallHeading="OUR SMM PROCESS"
+        bigHeading="From Audit to Engagement, Our Social Media Process"
+        bigHeadingItalic=" Built for Growth 🚚"
+        paragraph="Great social media is planned, consistent, and measured. Our four-step process builds a clear strategy, publishes content your audience wants, and keeps improving with real data."
+        // TODO: Process is not updated
         processList={process}
       />
       {/* clients reviews */}
