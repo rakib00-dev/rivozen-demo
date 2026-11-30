@@ -69,7 +69,7 @@ export default function CommonHeroSection({
             {smallHeading}
           </motion.div>
 
-          <h1 className="mt-6 max-w-5xl text-balance text-xl font-semibold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-5xl text-balance text-2xl font-semibold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
             {bigHeading.map((word, i) => (
               <motion.span
                 key={word}
