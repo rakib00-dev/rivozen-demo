@@ -145,9 +145,9 @@ export default function BusinessGrowthStrategy() {
 
       {/* Process Section */}
       <CommonProcessSection
-        bigHeading="Design made easy, from brief to"
-        bigHeadingItalic=" delivery 🚚"
-        paragraph=""
+        bigHeading="From Diagnosis to Roadmap, Our Strategy Process Built "
+        bigHeadingItalic="to Get Used 🚚"
+        paragraph="A growth strategy only works if it gets acted on. Our four-step process starts by understanding your numbers, then builds a prioritized roadmap and keeps adjusting it as results come in."
         processList={process}
       />
 
@@ -177,24 +177,24 @@ export default function BusinessGrowthStrategy() {
 
 const process = [
   {
-    title: "Your brand feels inconsistent.",
+    title: "Discovery & diagnosis",
     solution:
-      "We build a clear brand identity and visual system so your business looks intentional and professional across every channel - web, social, SEO and ads.",
+      "We learn your business model, margins, customers, and goals, then review your website, analytics, and current marketing to find what is working and what is holding growth back.",
   },
   {
-    title: "Your website isn't converting.",
+    title: "Prioritization & roadmap",
     solution:
-      "We combine web design, development, and CRO to simplify the experience, strengthen your visual hierarchy, and turn more visitors into leads and sales.",
+      "We rank opportunities by impact and effort, choose the right channels for your stage and budget, and build a clear roadmap with targets and timelines.",
   },
   {
-    title: "Your marketing isn't driving growth.",
+    title: "Execution & alignment",
     solution:
-      "We become an extension of your team - running SEO, GEO, AEO, paid advertising, and content & creative campaigns that deliver measurable, sustainable growth.",
+      "We put the roadmap into action across SEO, paid ads, content, or email, or guide your team through it, so every channel works toward the same goals.",
   },
   {
-    title: "You have a great idea but don't know where to start.",
+    title: "Review, learn & scale",
     solution:
-      "We turn early ideas into a clear business growth strategy and a practical roadmap. aligning design, marketing, and execution from day one. ",
+      "We review results on a regular schedule, compare them to your targets, and shift budget and effort toward what is working, so the plan keeps improving.",
   },
 ];
 
