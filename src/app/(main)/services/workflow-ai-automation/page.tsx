@@ -164,8 +164,8 @@ export default function WorkflowAIAutomation() {
 
       {/* faq section */}
       <CommonFaqSection
-        bigHeading="Common questions you"
-        bigHeadingItalic="may ask"
+        bigHeading="Workflow AI Automation Questions, "
+        bigHeadingItalic="Answered"
         paragraph=""
         faqList={faqs}
       />
@@ -202,29 +202,43 @@ const process = [
 
 const faqs = [
   {
-    question: "What digital services does RivoZen offer?",
-    answer: `Rivozen provides a wide range of digital services, including Website Design & Development, SEO, Paid Advertising, Social Media Marketing, Content & Creative, Email & SMS Marketing, Conversion Rate Optimization, and Business Growth Strategy plus additional support as your business evolves.`,
+    question: "What is workflow AI automation?",
+    answer: `Workflow AI automation is the use of software and AI to handle repetitive business tasks automatically, such as sorting enquiries, answering common questions, updating records, and building reports. Instead of someone doing these steps by hand, a workflow runs them for you and flags anything that needs a person. RivoZen designs and builds these workflows around the tools you already use.`,
   },
   {
-    question:
-      "Do you design and develop websites for ecommerce and local businesses?",
+    question: "What tasks can a small business automate?",
     answer:
-      " Yes. We build websites ranging from business websites and landing pages to full ecommerce stores  including platforms like Shopify. Every website is designed to be modern, responsive, and user-friendly, tailored to your business, audience, and goals.",
+      "Common examples include following up on new leads, booking appointments, answering routine customer questions, sending order updates, creating invoices, syncing data between tools, and producing weekly reports. A good starting point is any task that is repetitive, rule-based, and takes up regular time. For marketing email and SMS flows, see our Email & SMS marketing services.",
   },
   {
-    question: "Is the initial consultation really free?",
+    question: "Do I need AI, or is regular automation enough?",
     answer:
-      "Yes. Your first strategy consultation is completely free, with no obligation to move forward.",
+      "Not every workflow needs AI. Simple, rule-based tasks, like moving a form entry into your CRM, are often cheaper and more reliable with regular automation. AI helps when the task involves language or judgment, such as understanding a customer message or summarizing a long email. We recommend the simplest approach that does the job.",
   },
   {
-    question: "How much does a Digital Service Agency cost?",
+    question: "Will automation replace my team?",
     answer:
-      "Pricing depends on the scope and mix of services your business needs. After understanding your goals, we provide a custom quote based on your specific requirements.",
+      "The goal is to take repetitive tasks off your team, not to replace them. Automation handles routine work, and people handle decisions, relationships, and anything sensitive. Most businesses use the saved time to respond faster and focus on higher-value work. We design each workflow so a person stays in control.",
   },
   {
-    question: "How long does it take to see SEO and marketing results?",
+    question: "What happens if the AI makes a mistake?",
     answer:
-      "Yes Timelines vary depending on your industry, competition, website, and chosen services. SEO typically takes longer to build momentum, while paid advertising can generate data and traffic much sooner.",
+      "AI can make mistakes, so we build safeguards: approval steps for sensitive actions, testing with real examples including unusual cases, and clear handoffs to a person when the AI is unsure. We also monitor workflows after launch to catch and fix errors. No one can guarantee 100% accuracy, but good design keeps mistakes small and visible. ",
+  },
+  {
+    question: "Is my customer data safe?",
+    answer:
+      "We only connect the tools you approve and use the minimum data each workflow needs. Because AI tools process data through third-party providers, we explain which provider is used and what data is shared before we build anything, so you can decide what is acceptable. If a chatbot talks to your customers, we recommend telling them they are chatting with an AI, and some markets require it.",
+  },
+  {
+    question: "Which tools do you work with, and do I own the automations?",
+    answer:
+      "We build on the tools you already use, such as your store platform, CRM, spreadsheets, and helpdesk, using automation platforms or custom code where needed. The workflows and accounts are set up in your name, and we provide documentation so you are never locked in.",
+  },
+  {
+    question: "How much does it cost, and how long does it take?",
+    answer:
+      "Cost depends on how many workflows you want, how complex they are, and the tools involved. A single simple workflow costs far less than a connected set across your business. Simple workflows can often launch within 4 weeks, while larger builds take longer. Book a free call and we will estimate after reviewing your workflows.",
   },
 ];
 
