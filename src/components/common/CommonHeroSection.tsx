@@ -36,7 +36,7 @@ export default function CommonHeroSection({
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-4 pt-32 pb-20 md:px-6 md:pt-40 md:pb-28"
+      className="relative overflow-hidden px-4 pt-25 pb-20 md:px-6 md:pb-28"
     >
       {/* Background */}
       <div className="pointer-events-none absolute left-0 top-0 h-full w-full">
@@ -55,12 +55,12 @@ export default function CommonHeroSection({
 
       {/* main contents */}
       <Reveal delay={1.7}>
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-6xl border p-5 md:px-10 md:py-10 rounded-2xl bg-white">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-1.5 text-xs text-muted-foreground md:text-sm"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-1.5 text-[10px] text-muted-foreground md:text-sm"
           >
             <span className="relative grid place-items-center h-3 w-3">
               <span className="absolute h-1.5 w-1.5 rounded-full bg-primary z-5"></span>
@@ -69,7 +69,7 @@ export default function CommonHeroSection({
             {smallHeading}
           </motion.div>
 
-          <h1 className="mt-6 max-w-5xl text-balance text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl lg:text-8xl">
+          <h1 className="mt-6 max-w-5xl text-balance text-xl font-semibold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
             {bigHeading.map((word, i) => (
               <motion.span
                 key={word}
@@ -120,7 +120,7 @@ export default function CommonHeroSection({
               ease,
               delay: 0.32,
             }}
-            className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
+            className="mt-6 max-w-xl text-pretty text-xs md:text-lg leading-relaxed text-muted-foreground"
           >
             {paragraph}
           </motion.p>
@@ -155,6 +155,7 @@ export default function CommonHeroSection({
               size="lg"
               variant={"btn"}
               onClick={() => {}}
+              className={"w-full"}
             >
               {primaryBtn}
               <ArrowUpRight className="ml-1 h-4 w-4" />
@@ -167,6 +168,7 @@ export default function CommonHeroSection({
                 // size="lg"
                 variant="btn_outline"
                 // asChild={false}
+                className={"w-full"}
               >
                 {secondaryBtn}
                 {/* <ArrowUpRight className="ml-1 h-4 w-4" /> */}
