@@ -42,11 +42,12 @@ export default function BusinessGrowthStrategy() {
         paragraph="RivoZen is a digital growth strategy agency that helps ecommerce brands and local businesses decide where to invest, in what order, and how to measure it. We review your goals, numbers, and current marketing, then build a prioritized roadmap that connects SEO, paid ads, content, and email into one plan."
       />
 
-      {/* cards section */}
+      {/* included cards section */}
       <CommonSection
-        smallHeading="Built For Modern Teams"
-        bigHeading="Designed to do more than "
-        bigHeadingItalic="look good"
+        smallHeading="What is included in strategy"
+        bigHeading="Strategy Built to Do More Than "
+        bigHeadingItalic="Fill a Slide Deck"
+        paragraph="A business growth strategy is a clear plan that connects your goals, your numbers, and your marketing channels, so you know where to invest first and how to measure results. RivoZen builds that plan for ecommerce brands and local businesses, then helps you act on it, instead of handing over a document that sits unused."
         HeadingAlign="center"
         content={<Cards />}
       />
@@ -283,38 +284,39 @@ const Cards = () => {
   const included = [
     {
       icon: "/services/69c661209face95c278b48d3_⚡.avif",
-      title: "Professional creative work",
+      title: "Growth Audit",
       description:
-        "From brand assets and social content to UI, illustration, and motion.",
+        "A full review of your website, marketing channels, analytics, and competitors, so we find what is working, what is wasting budget, and where the biggest opportunities are.",
     },
     {
       icon: "/services/69c66121f3b50821a0163bb8_🏆.avif",
-      title: "Unlimited revisions",
+      title: "Goals & KPI Framework",
       description:
-        "Keep refining your work until it feels right and meets your goals.",
+        "We turn your business goals into clear targets and the few metrics that matter, such as customer acquisition cost, conversion rate, and revenue, so progress is easy to measure.",
     },
     {
       icon: "/services/69c6612157a7fd9f6e6f8a4c_🎯.avif",
-      title: "Fast turnaround",
+      title: "Channel Mix & Budget Plan",
       description:
-        "Stay productive with focused delivery times and a streamlined workflow.",
+        "A recommendation on which channels to prioritize, such as SEO, paid ads, content, or email, and how to split your budget based on your stage and goals.",
     },
     {
       icon: "/services/69c661211f90401d86869f42_🎛️.avif",
-      title: "Clear communication",
+      title: "Prioritized Growth Roadmap",
       description:
-        "Simple, direct communication without unnecessary meetings or complexity.",
+        "A step-by-step plan that sequences quick wins and long-term bets, with clear owners and timelines, so your team always knows what comes next.",
     },
     {
       icon: "/services/69c661211c98fb7a418c3d59_🛡️.avif",
-      title: "Flexible collaboration",
-      description: "Work with Rivozen as an extension of your existing team.",
+      title: "Conversion Rate Optimization",
+      description:
+        "We analyze how visitors move through your site, then test improvements to pages, offers, and checkout, so more of your existing traffic turns into leads and sales.",
     },
     {
       icon: "/services/69c66121ad29b215144e535f_🧩.avif",
-      title: "Source files included",
+      title: "Analytics & Transparent Reporting",
       description:
-        "Get the files you need to use, edit, and manage your creative work.",
+        "Clear dashboards and regular reviews that tie activity to results, so you see what is driving growth and can adjust the plan with real data.",
     },
   ];
   return (
