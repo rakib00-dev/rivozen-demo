@@ -154,17 +154,18 @@ export default function BusinessGrowthStrategy() {
       {/* clients reviews */}
       <CommonSection
         smallHeading="Customers stories"
-        bigHeading="What it's like to work with"
-        bigHeadingItalic=" Rivozen 👇"
+        bigHeading="What It’s Like to Plan Your Growth with "
+        bigHeadingItalic="RivoZen 👇"
+        paragraph="Ecommerce brands and local businesses work with RivoZen to stop guessing, focus their marketing budget, and follow a clear growth plan. Here is what the experience looks like."
         HeadingAlign="center"
         content={<ClientsReviewsCards />}
       />
 
       {/* faq section */}
       <CommonFaqSection
-        bigHeading="Common questions you"
-        bigHeadingItalic="may ask"
-        paragraph=""
+        bigHeading="Business Growth Strategy Questions, "
+        bigHeadingItalic="Answered"
+        paragraph="Straight answers to what business owners ask most before building a growth strategy with RivoZen."
         faqList={faqs}
       />
 
@@ -200,29 +201,44 @@ const process = [
 
 const faqs = [
   {
-    question: "What digital services does RivoZen offer?",
-    answer: `Rivozen provides a wide range of digital services, including Website Design & Development, SEO, Paid Advertising, Social Media Marketing, Content & Creative, Email & SMS Marketing, Conversion Rate Optimization, and Business Growth Strategy plus additional support as your business evolves.`,
+    question: "What is a business growth strategy?",
+    answer: `A business growth strategy is a plan that connects your goals, your numbers, and your marketing channels, so you know where to invest and how to measure results. It covers who your best customers are, which channels to prioritize, how to split your budget, and which metrics to track. RivoZen builds this plan and can help you act on it.`,
+  },
+  {
+    question: "How much does a growth strategy cost?",
+    answer:
+      "Cost depends on the size of your business, the number of channels involved, and whether the plan is one-time or ongoing. Book a free call and we will recommend the right scope after reviewing your goals.",
+  },
+  {
+    question: "Do I need a strategy before hiring an agency for SEO or ads?",
+    answer:
+      "Not always, but it helps. If you already know your goals and your best channel, you can start with that service directly. If you are unsure where to invest, a strategy first prevents wasted budget on channels that do not fit your stage. We can start with either, based on where you are.",
+  },
+  {
+    question: "How do you decide which marketing channels I should focus on?",
+    answer:
+      "We look at your goals, margins, customers, and budget, then rank channels by likely impact and effort. A new store with a small budget often starts with SEO foundations and email, while a business needing fast leads may start with paid ads. We then build a roadmap that adds channels in a sensible order.",
+  },
+  {
+    question: "How long until a growth strategy shows results?",
+    answer:
+      "A strategy itself delivers clarity quickly, but business results come from executing it, and that takes time. Paid channels can show results within weeks, while SEO and content usually build over a few months. No honest agency can promise a fixed result in a fixed time.",
   },
   {
     question:
-      "Do you design and develop websites for ecommerce and local businesses?",
+      "What is conversion rate optimization (CRO), and do you offer it?",
     answer:
-      " Yes. We build websites ranging from business websites and landing pages to full ecommerce stores  including platforms like Shopify. Every website is designed to be modern, responsive, and user-friendly, tailored to your business, audience, and goals.",
+      "Conversion rate optimization (CRO) is the process of improving your website so more visitors take action, such as buying or booking. It uses data like analytics and user behavior to test changes to pages, offers, and checkout. For website design itself, see our web design services.",
   },
   {
-    question: "Is the initial consultation really free?",
+    question: "Which numbers and KPIs will you track?",
     answer:
-      "Yes. Your first strategy consultation is completely free, with no obligation to move forward.",
+      "We track the metrics tied to your goals, such as customer acquisition cost (CAC), conversion rate, revenue, and return on ad spend (ROAS), instead of only traffic or followers. We set targets at the start, share regular reports, and adjust the plan based on results.",
   },
   {
-    question: "How much does a Digital Service Agency cost?",
+    question: "Will you execute the strategy, or just hand over a plan?",
     answer:
-      "Pricing depends on the scope and mix of services your business needs. After understanding your goals, we provide a custom quote based on your specific requirements.",
-  },
-  {
-    question: "How long does it take to see SEO and marketing results?",
-    answer:
-      "Yes Timelines vary depending on your industry, competition, website, and chosen services. SEO typically takes longer to build momentum, while paid advertising can generate data and traffic much sooner.",
+      "We can do either. Many clients want us to run SEO, ads, content, and email directly, while others prefer to use the roadmap with their own team, and we guide them through it. See our SEO and paid advertising services for execution.",
   },
 ];
 
