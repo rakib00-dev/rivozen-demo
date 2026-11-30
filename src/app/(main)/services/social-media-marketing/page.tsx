@@ -161,13 +161,15 @@ export default function SocialMediaMarketing() {
         HeadingAlign="center"
         content={<ClientsReviewsCards />}
       />
+
       {/* faq section */}
       <CommonFaqSection
-        bigHeading="Common questions you"
-        bigHeadingItalic="may ask"
-        paragraph=""
+        bigHeading="Social Media Marketing Questions, "
+        bigHeadingItalic="Answered"
+        paragraph="Straight answers to what business owners ask most before working with RivoZen on social media."
         faqList={faqs}
       />
+
       {/* cta */}
       <CommonCta currentColor={0} />
     </>
@@ -199,29 +201,43 @@ const process = [
 
 const faqs = [
   {
-    question: "What digital services does RivoZen offer?",
-    answer: `Rivozen provides a wide range of digital services, including Website Design & Development, SEO, Paid Advertising, Social Media Marketing, Content & Creative, Email & SMS Marketing, Conversion Rate Optimization, and Business Growth Strategy plus additional support as your business evolves.`,
+    question: "What do social media marketing services include?",
+    answer: `Social media marketing services include planning, creating, publishing, and managing content on your social platforms to build awareness and customers. This covers strategy, content calendar, posts and short videos, community management, and reporting.`,
   },
   {
-    question:
-      "Do you design and develop websites for ecommerce and local businesses?",
+    question: "How much does social media management cost?",
     answer:
-      " Yes. We build websites ranging from business websites and landing pages to full ecommerce stores  including platforms like Shopify. Every website is designed to be modern, responsive, and user-friendly, tailored to your business, audience, and goals.",
+      "Cost depends on the number of platforms, posting volume, and whether content creation and community management are included. Ad spend, if you boost posts, is paid separately to the platform. Book a free call and we will recommend a plan after reviewing your goals.",
   },
   {
-    question: "Is the initial consultation really free?",
+    question: "How long does it take to see results from social media?",
     answer:
-      "Yes. Your first strategy consultation is completely free, with no obligation to move forward.",
+      "Social media usually takes a few months of consistent posting to build engagement and a steady audience, though some posts can perform well sooner. Growth compounds as you publish and learn what your audience likes. No honest agency can promise a fixed result in a fixed time.",
   },
   {
-    question: "How much does a Digital Service Agency cost?",
+    question: "How often should my business post on social media?",
     answer:
-      "Pricing depends on the scope and mix of services your business needs. After understanding your goals, we provide a custom quote based on your specific requirements.",
+      "Consistency matters more than volume. For most small businesses, a steady schedule you can maintain, such as a few quality posts per week, works better than posting daily for a week and then going quiet. We set a realistic plan based on your platforms, resources, and audience.",
   },
   {
-    question: "How long does it take to see SEO and marketing results?",
+    question: "Which social media platforms should my business use?",
     answer:
-      "Yes Timelines vary depending on your industry, competition, website, and chosen services. SEO typically takes longer to build momentum, while paid advertising can generate data and traffic much sooner.",
+      "Use the platforms where your customers already spend time. Instagram and Facebook suit most ecommerce and local businesses, TikTok suits businesses with strong visual or video content, and LinkedIn suits B2B. We recommend the right platforms after studying your audience, instead of spreading you across all of them.",
+  },
+  {
+    question: "Do I approve posts before they go live?",
+    answer:
+      "Yes. We share your content calendar and drafts for approval before anything is published, so every post matches your brand and message. You can give feedback and request changes at each step.",
+  },
+  {
+    question: "Will you reply to comments and messages for us?",
+    answer:
+      "Yes, if community management is part of your plan. We reply to comments and messages in your brand voice, and pass anything sensitive, like complaints or special requests, to you. This keeps your audience engaged and your response times short.",
+  },
+  {
+    question: "Do I own my social media accounts?",
+    answer:
+      "Yes. Your social accounts, logins, and content stay in your name, and we work inside them with limited access. If you ever leave, you keep full control of your accounts, followers, and history. For help running ads on social, see our paid advertising services.",
   },
 ];
 
