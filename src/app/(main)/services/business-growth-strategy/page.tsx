@@ -171,7 +171,15 @@ export default function BusinessGrowthStrategy() {
 
       {/* cta */}
 
-      <CommonCta currentColor={1} />
+      <CommonCta
+        currentColor={1}
+        bigHeading="Ready to Stop Guessing and "
+        bigHeadingItalic="Start Growing?"
+        paragraph="Book a free strategy call with RivoZen. We will look at your goals, your numbers, and your current marketing, then show you which channels to focus on first, with no long-term contract required."
+        primaryBtn="Book a Free Strategy Call"
+        secondaryBtn="See Our Services"
+        secondaryBtnLink="/work"
+      />
     </>
   );
 }
