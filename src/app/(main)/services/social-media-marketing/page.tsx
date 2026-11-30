@@ -35,14 +35,18 @@ export default function SocialMediaMarketing() {
         secondaryBtnLink="/book-a-call"
       />
 
-      <TwoSideCommonSection />
-
-      {/* cards section */}
-      <CommonSection
+      <TwoSideCommonSection
         smallHeading="SOCIAL MEDIA MARKETING AGENCY"
         bigHeading="Social Media Marketing Services That Build an "
         bigHeadingItalic="Audience That Buys"
         paragraph="RivoZen is a social media marketing agency that plans, creates, and manages content for ecommerce brands and local businesses. From strategy and posting to community management and reporting, we build your presence on Instagram, Facebook, and TikTok around real business goals, not just likes."
+      />
+
+      {/* cards section */}
+      <CommonSection
+        smallHeading="Built For Modern Teams"
+        bigHeading="Designed to do more than "
+        bigHeadingItalic="look good"
         HeadingAlign="center"
         content={<Cards />}
       />
