@@ -171,7 +171,15 @@ export default function SocialMediaMarketing() {
       />
 
       {/* cta */}
-      <CommonCta currentColor={0} />
+      <CommonCta
+        bigHeading="Ready to Turn Your Social Media Into a"
+        bigHeadingItalic=" Customer Channel?"
+        paragraph="Get a free social media audit from RivoZen. We will review your profiles, content, and engagement, then show you how to build an audience that actually buys, with no long-term contract required."
+        primaryBtn="Get a Free Social Media Audit"
+        secondaryBtn="See Our Social Work"
+        secondaryBtnLink="/work"
+        currentColor={0}
+      />
     </>
   );
 }
