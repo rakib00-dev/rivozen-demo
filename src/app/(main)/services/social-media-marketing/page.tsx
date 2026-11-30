@@ -151,11 +151,13 @@ export default function SocialMediaMarketing() {
         // TODO: Process is not updated
         processList={process}
       />
+
       {/* clients reviews */}
       <CommonSection
         smallHeading="Customers stories"
-        bigHeading="What it's like to work with"
-        bigHeadingItalic=" Rivozen 👇"
+        bigHeading="What It’s Like to Grow on Social "
+        bigHeadingItalic="with RivoZen 👇"
+        paragraph="Ecommerce brands and local businesses work with RivoZen to build engaged audiences, keep their social channels active, and turn followers into customers. Here is what the experience looks like."
         HeadingAlign="center"
         content={<ClientsReviewsCards />}
       />
