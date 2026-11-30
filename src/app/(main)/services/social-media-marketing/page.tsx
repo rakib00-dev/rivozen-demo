@@ -34,23 +34,21 @@ export default function SocialMediaMarketing() {
         secondaryBtn="Book A Call"
         secondaryBtnLink="/book-a-call"
       />
-
       <TwoSideCommonSection
         smallHeading="SOCIAL MEDIA MARKETING AGENCY"
         bigHeading="Social Media Marketing Services That Build an "
         bigHeadingItalic="Audience That Buys"
         paragraph="RivoZen is a social media marketing agency that plans, creates, and manages content for ecommerce brands and local businesses. From strategy and posting to community management and reporting, we build your presence on Instagram, Facebook, and TikTok around real business goals, not just likes."
       />
-
       {/* cards section */}
       <CommonSection
-        smallHeading="Built For Modern Teams"
-        bigHeading="Designed to do more than "
-        bigHeadingItalic="look good"
+        smallHeading="What we do in SMM"
+        bigHeading="Social Media Built to Do More "
+        bigHeadingItalic="Than Collect Likes"
+        paragraph="Social media marketing means using platforms like Instagram, Facebook, and TikTok to build awareness, earn trust, and turn followers into customers. RivoZen plans your strategy, creates and publishes your content, and manages your community, so your social presence supports real business goals instead of chasing vanity metrics."
         HeadingAlign="center"
         content={<Cards />}
       />
-
       {/* Selected Work */}
       <section className="px-4 py-20 md:px-6 md:py-28 ">
         <div className="mx-auto max-w-6xl bg-white p-15 rounded-2xl">
@@ -141,7 +139,6 @@ export default function SocialMediaMarketing() {
           </RevealStagger>
         </div>
       </section>
-
       {/* Process Section */}
       <CommonProcessSection
         bigHeading="Design made easy, from brief to"
@@ -149,7 +146,6 @@ export default function SocialMediaMarketing() {
         paragraph=""
         processList={process}
       />
-
       {/* clients reviews */}
       <CommonSection
         smallHeading="Customers stories"
@@ -158,7 +154,6 @@ export default function SocialMediaMarketing() {
         HeadingAlign="center"
         content={<ClientsReviewsCards />}
       />
-
       {/* faq section */}
       <CommonFaqSection
         bigHeading="Common questions you"
@@ -166,9 +161,7 @@ export default function SocialMediaMarketing() {
         paragraph=""
         faqList={faqs}
       />
-
       {/* cta */}
-
       <CommonCta currentColor={0} />
     </>
   );
@@ -284,38 +277,39 @@ const Cards = () => {
   const included = [
     {
       icon: "/services/69c661209face95c278b48d3_⚡.avif",
-      title: "Professional creative work",
+      title: "Social Media Strategy",
       description:
-        "From brand assets and social content to UI, illustration, and motion.",
+        "A clear plan for your platforms, audience, content themes, and goals, so every post has a purpose instead of random posting.",
     },
     {
       icon: "/services/69c66121f3b50821a0163bb8_🏆.avif",
-      title: "Unlimited revisions",
+      title: "Content Planning & Publishing",
       description:
-        "Keep refining your work until it feels right and meets your goals.",
+        "A content calendar and consistent posting of reels, carousels, stories, and posts that match your brand and what your audience wants to see.",
     },
     {
       icon: "/services/69c6612157a7fd9f6e6f8a4c_🎯.avif",
-      title: "Fast turnaround",
+      title: "Short-Form Video & Reels",
       description:
-        "Stay productive with focused delivery times and a streamlined workflow.",
+        "Scroll-stopping short videos for Instagram Reels, TikTok, and Facebook, built to earn attention and watch time.",
     },
     {
       icon: "/services/69c661211f90401d86869f42_🎛️.avif",
-      title: "Clear communication",
+      title: "Community Management",
       description:
-        "Simple, direct communication without unnecessary meetings or complexity.",
+        "We reply to comments and messages, welcome new followers, and keep your brand voice active, so your audience feels heard and engaged.",
     },
     {
       icon: "/services/69c661211c98fb7a418c3d59_🛡️.avif",
-      title: "Flexible collaboration",
-      description: "Work with Rivozen as an extension of your existing team.",
+      title: "Social Commerce & Lead Generation",
+      description:
+        "Shoppable posts, product tagging, and clear calls to action that move followers from scrolling to buying, booking, or enquiring.",
     },
     {
       icon: "/services/69c66121ad29b215144e535f_🧩.avif",
-      title: "Source files included",
+      title: "Analytics & Transparent Reporting",
       description:
-        "Get the files you need to use, edit, and manage your creative work.",
+        "Clear reports on reach, engagement, website clicks, leads, and sales, so you see what social is actually bringing your business.",
     },
   ];
   return (
