@@ -155,8 +155,9 @@ export default function WorkflowAIAutomation() {
       {/* clients reviews */}
       <CommonSection
         smallHeading="Customers stories"
-        bigHeading="What it's like to work with"
-        bigHeadingItalic=" Rivozen 👇"
+        bigHeading="What It’s Like to Automate Your Workflows"
+        bigHeadingItalic=" with RivoZen 👇"
+        paragraph="Ecommerce brands and local businesses work with RivoZen to hand repetitive tasks to reliable automation, while keeping control of what matters. Here is what the experience looks like."
         HeadingAlign="center"
         content={<ClientsReviewsCards />}
       />
