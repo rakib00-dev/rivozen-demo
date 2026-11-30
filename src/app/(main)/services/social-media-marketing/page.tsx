@@ -25,12 +25,12 @@ export default function SocialMediaMarketing() {
   return (
     <>
       <CommonHeroSection
-        smallHeading="Web Design"
-        bigHeading={["Web Design & Development", "That Turns Visitors"]}
-        bigHeadingItalic="Into Customers"
-        paragraph="RivoZen is a digital growth agency that designs and builds fast, mobile-first, SEO-ready websites for ecommerce brands and local businesses. From Shopify and WordPress to custom Next.js builds, every site is made to rank on Google and turn visitors into customers."
-        primaryBtn="Get a Free Website Quote"
-        primaryBtnLink="/pricing"
+        smallHeading="Social Media"
+        bigHeading={["Ready to ", "Turn Followers"]}
+        bigHeadingItalic=" Into Customers?"
+        paragraph="Tell us about your brand, your social channels, and your goals. RivoZen’s social media team will review what you are posting today and show you how to build an audience that actually buys."
+        primaryBtn="Get a Free Social Media Audit"
+        primaryBtnLink="/contact"
         secondaryBtn="Book A Call"
         secondaryBtnLink="/book-a-call"
       />
@@ -39,9 +39,10 @@ export default function SocialMediaMarketing() {
 
       {/* cards section */}
       <CommonSection
-        smallHeading="Built For Modern Teams"
-        bigHeading="Designed to do more than "
-        bigHeadingItalic="look good"
+        smallHeading="SOCIAL MEDIA MARKETING AGENCY"
+        bigHeading="Social Media Marketing Services That Build an "
+        bigHeadingItalic="Audience That Buys"
+        paragraph="RivoZen is a social media marketing agency that plans, creates, and manages content for ecommerce brands and local businesses. From strategy and posting to community management and reporting, we build your presence on Instagram, Facebook, and TikTok around real business goals, not just likes."
         HeadingAlign="center"
         content={<Cards />}
       />
