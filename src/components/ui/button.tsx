@@ -11,11 +11,11 @@ const buttonVariants = cva(
         default:
           "bg-primary text-secondary-foreground text-sm h-8 px-2.5 hover:bg-primary/80",
         // Your custom btn variant with the exact padding, text size, and hover transform
-        btn: "group bg-primary text-secondary-foreground px-7 py-3.5 text-base transition-transform hover:-translate-y-0.5 [&_svg]:transition-transform [&_svg]:group-hover:translate-x-0.5 [&_svg]:group-hover:-translate-y-0.5",
+        btn: "group inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-7 py-3.5 text-xs md:text-base font-medium text-secondary-foreground transition-transform hover:-translate-y-0.5",
         outline:
           "border-border bg-background text-sm h-8 px-2.5 hover:bg-muted hover:text-foreground",
         btn_outline:
-          "border-border bg-background text-sm px-7 py-4.5 hover:bg-muted hover:text-foreground",
+          "inline-flex items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-xs md:text-base font-medium transition-colors hover:bg-secondary",
         secondary:
           "bg-secondary text-secondary-foreground text-sm h-8 px-2.5 hover:bg-secondary/80",
         ghost: "hover:bg-muted hover:text-foreground text-sm h-8 px-2.5",
