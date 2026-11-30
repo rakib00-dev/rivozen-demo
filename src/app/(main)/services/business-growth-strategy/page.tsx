@@ -25,16 +25,22 @@ export default function BusinessGrowthStrategy() {
   return (
     <>
       <CommonHeroSection
-        smallHeading="Web Design"
-        bigHeading={["Web Design & Development", "That Turns Visitors"]}
-        bigHeadingItalic="Into Customers"
-        paragraph="RivoZen is a digital growth agency that designs and builds fast, mobile-first, SEO-ready websites for ecommerce brands and local businesses. From Shopify and WordPress to custom Next.js builds, every site is made to rank on Google and turn visitors into customers."
-        primaryBtn="Get a Free Website Quote"
-        primaryBtnLink="/pricing"
+        smallHeading="Growth Strategy"
+        bigHeading={["Ready for a Growth", "Plan That Actually Fits"]}
+        bigHeadingItalic="Your Business?"
+        paragraph="Tell us about your business, your goals, and what you have tried so far. RivoZen’s strategy team will review where you stand today and show you which channels to focus on first to grow. "
+        primaryBtn="Book a Free Strategy Call"
+        primaryBtnLink="/contact"
         secondaryBtn="Book A Call"
         secondaryBtnLink="/book-a-call"
       />
-      <TwoSideCommonSection />
+
+      <TwoSideCommonSection
+        smallHeading="DIGITAL GROWTH STRATEGY AGENCY"
+        bigHeading="Business Growth Strategy That Turns Your Marketing "
+        bigHeadingItalic="Into a Clear Plan"
+        paragraph="RivoZen is a digital growth strategy agency that helps ecommerce brands and local businesses decide where to invest, in what order, and how to measure it. We review your goals, numbers, and current marketing, then build a prioritized roadmap that connects SEO, paid ads, content, and email into one plan."
+      />
 
       {/* cards section */}
       <CommonSection
