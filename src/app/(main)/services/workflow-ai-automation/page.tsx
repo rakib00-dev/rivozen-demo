@@ -145,9 +145,10 @@ export default function WorkflowAIAutomation() {
 
       {/* Process Section */}
       <CommonProcessSection
-        bigHeading="Design made easy, from brief to"
-        bigHeadingItalic=" delivery 🚚"
-        paragraph=""
+        smallHeading="OUR AUTOMATION PROCESS"
+        bigHeading="From Workflow Audit to Live Automation, Our Process"
+        bigHeadingItalic=" Built to Last 🚚"
+        paragraph="Good automation starts by understanding the work, not by picking a tool. Our four-step process finds what is worth automating, builds it carefully, and keeps it running accurately."
         processList={process}
       />
 
@@ -177,24 +178,24 @@ export default function WorkflowAIAutomation() {
 
 const process = [
   {
-    title: "Your brand feels inconsistent.",
+    title: "Workflow audit & opportunity mapping",
     solution:
-      "We build a clear brand identity and visual system so your business looks intentional and professional across every channel - web, social, SEO and ads.",
+      "We map how work flows through your business, find the repetitive, time-consuming tasks, and rank them by time saved and risk, so we automate the right things first.",
   },
   {
-    title: "Your website isn't converting.",
+    title: "Design & tool selection",
     solution:
-      "We combine web design, development, and CRO to simplify the experience, strengthen your visual hierarchy, and turn more visitors into leads and sales.",
+      "We design each workflow step by step, decide where AI helps and where a person should review, and choose tools that fit your existing setup, instead of forcing a new one.",
   },
   {
-    title: "Your marketing isn't driving growth.",
+    title: "Build, test & launch",
     solution:
-      "We become an extension of your team - running SEO, GEO, AEO, paid advertising, and content & creative campaigns that deliver measurable, sustainable growth.",
+      "We build the automation, test it with real examples, including edge cases, and launch it with approval steps in place, so mistakes get caught before they reach customers.",
   },
   {
-    title: "You have a great idea but don't know where to start.",
+    title: "Monitor, maintain & improve",
     solution:
-      "We turn early ideas into a clear business growth strategy and a practical roadmap. aligning design, marketing, and execution from day one. ",
+      "We watch your workflows for errors, fix issues, and update them as your tools and business change, then look for the next task worth automating.",
   },
 ];
 
