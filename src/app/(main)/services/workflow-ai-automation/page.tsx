@@ -172,7 +172,15 @@ export default function WorkflowAIAutomation() {
 
       {/* cta */}
 
-      <CommonCta currentColor={5} />
+      <CommonCta
+        currentColor={5}
+        bigHeading="Ready to Give Your Team Their "
+        bigHeadingItalic="Time Back?"
+        paragraph="Get a free automation audit from RivoZen. We will review your workflows and tools, then show you which tasks are worth automating first and where a person should stay in the loop, with no long-term contract required."
+        primaryBtn="Get a Free Automation Audit"
+        secondaryBtn="See Our Automation Work"
+        secondaryBtnLink="/work"
+      />
     </>
   );
 }
