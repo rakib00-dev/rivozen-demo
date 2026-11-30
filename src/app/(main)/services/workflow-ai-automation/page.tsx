@@ -1,4 +1,3 @@
-import PageWebsiteHero from "@/components/custom/services/website/PageWebsiteHero";
 import CommonSection from "@/components/common/CommonSection";
 import TwoSideCommonSection from "@/components/common/TwoSideCommonSection";
 import { Reveal, RevealItem, RevealStagger } from "@/components/custom/reveal";
@@ -20,19 +19,35 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Stats } from "@/components/custom/stats";
 import CommonCta from "@/components/common/CommonCta";
+import CommonHeroSection from "@/components/common/CommonHeroSection";
 
 export default function WorkflowAIAutomation() {
   return (
     <>
-      <PageWebsiteHero />
+      <CommonHeroSection
+        smallHeading="Workflow AI Automation"
+        bigHeading={["Ready to Stop Doing", "the Same Tasks "]}
+        bigHeadingItalic="By Hand?"
+        paragraph="Tell us about your business, the tasks that take up your team’s time, and the tools you already use. RivoZen’s automation team will review your workflows and show you where AI and automation can save hours each week."
+        primaryBtn="Get a Free Automation Audit"
+        primaryBtnLink="/contact"
+        secondaryBtn="Book A Call"
+        secondaryBtnLink="/book-a-call"
+      />
 
-      <TwoSideCommonSection />
+      <TwoSideCommonSection
+        smallHeading="AI WORKFLOW AUTOMATION AGENCY"
+        bigHeading="Workflow AI Automation That Gives Your"
+        bigHeadingItalic=" Team Their Time Back"
+        paragraph="RivoZen is an AI workflow automation agency that helps ecommerce brands and local businesses automate repetitive tasks like lead follow-up, customer questions, order handling, and reporting. We connect the tools you already use and add AI where it helps, with people kept in the loop for anything important."
+      />
 
-      {/* cards section */}
+      {/* what we provide cards section */}
       <CommonSection
-        smallHeading="Built For Modern Teams"
-        bigHeading="Designed to do more than "
-        bigHeadingItalic="look good"
+        smallHeading="WORKFLOW AI AUTOMATION SERVICES"
+        bigHeading="Automation Built to Save Time, Not"
+        bigHeadingItalic=" Create More Work"
+        paragraph="Workflow AI automation means using software and AI to handle repetitive tasks, such as routing leads, answering common questions, updating records, and sending reports, so your team can focus on work that needs judgment. RivoZen designs these workflows around the tools you already use, with people kept in the loop for anything important."
         HeadingAlign="center"
         content={<Cards />}
       />
@@ -270,38 +285,39 @@ const Cards = () => {
   const included = [
     {
       icon: "/services/69c661209face95c278b48d3_⚡.avif",
-      title: "Professional creative work",
+      title: "Lead Capture & Follow-Up Automation",
       description:
-        "From brand assets and social content to UI, illustration, and motion.",
+        "New enquiries are logged in your CRM, sorted by quality, and followed up quickly, so no lead waits days for a reply.",
     },
     {
       icon: "/services/69c66121f3b50821a0163bb8_🏆.avif",
-      title: "Unlimited revisions",
+      title: "AI Chatbots & Support Assistants",
       description:
-        "Keep refining your work until it feels right and meets your goals.",
+        "Assistants that answer common customer questions and book appointments, then hand off to your team when a person is needed.",
     },
     {
       icon: "/services/69c6612157a7fd9f6e6f8a4c_🎯.avif",
-      title: "Fast turnaround",
+      title: "Order & Operations Automation",
       description:
-        "Stay productive with focused delivery times and a streamlined workflow.",
+        "Routine steps like order updates, invoices, and internal notifications run automatically, cutting manual data entry and errors.",
     },
     {
       icon: "/services/69c661211f90401d86869f42_🎛️.avif",
-      title: "Clear communication",
+      title: "Tool Integrations & Data Sync",
       description:
-        "Simple, direct communication without unnecessary meetings or complexity.",
+        "We connect the tools you already use, such as your store, CRM, spreadsheets, and helpdesk, so information moves between them without copy and paste.",
     },
     {
       icon: "/services/69c661211c98fb7a418c3d59_🛡️.avif",
-      title: "Flexible collaboration",
-      description: "Work with Rivozen as an extension of your existing team.",
+      title: "Reporting & Dashboard Automation",
+      description:
+        "Sales, leads, and performance data pulled into one dashboard or scheduled report, so you stop building weekly reports by hand.",
     },
     {
       icon: "/services/69c66121ad29b215144e535f_🧩.avif",
-      title: "Source files included",
+      title: "Human Review, Monitoring & Maintenance",
       description:
-        "Get the files you need to use, edit, and manage your creative work.",
+        "We build in approval steps and escalation for sensitive tasks, then monitor and fix your workflows, so automation stays accurate as your business changes.",
     },
   ];
   return (
