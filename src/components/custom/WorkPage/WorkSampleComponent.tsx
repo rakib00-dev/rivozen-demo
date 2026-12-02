@@ -1,0 +1,371 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, X } from "lucide-react";
+import { Reveal } from "../reveal";
+import {
+  SampleVisual,
+  type WorkCategory,
+  type WorkSample,
+} from "../SampleVisual";
+
+const CATEGORIES: WorkCategory[] = [
+  "All",
+  "Web & Tech",
+  "Design & Creative",
+  "SEO",
+  "Paid Ads",
+  "Digital Marketing",
+];
+
+const WORK_SAMPLES: WorkSample[] = [
+  {
+    id: "northwind",
+    title: "Northwind",
+    category: "Design & Creative",
+    image: "/src/assets/images/work_northwind_brand_1796214587059.jpg",
+  },
+  {
+    id: "roulodge",
+    title: "Highland Cabins",
+    category: "Web & Tech",
+    image: "/src/assets/images/sample_timber_lodge_1796214590800.jpg",
+  },
+  {
+    id: "wander",
+    title: "Wander",
+    category: "Design & Creative",
+    image: "/src/assets/images/work_wander_illustration_1796214590577.jpg",
+  },
+  {
+    id: "flowstate",
+    title: "Flowstate",
+    category: "Web & Tech",
+    image: "/src/assets/images/work_flowstate_web_1796214587582.jpg",
+  },
+  {
+    id: "veloce",
+    title: "Veloce Running",
+    category: "Paid Ads",
+    image: "/src/assets/images/sample_veloce_ad_1796214592341.jpg",
+  },
+  {
+    id: "bloom",
+    title: "Bloom Co.",
+    category: "Digital Marketing",
+    image: "/src/assets/images/work_bloom_social_1796214589740.jpg",
+  },
+  {
+    id: "vanguard-seo",
+    title: "Vanguard Health",
+    category: "SEO",
+    variant: "seo-growth",
+  },
+  {
+    id: "folio-ads",
+    title: "Folio Treasury",
+    category: "Paid Ads",
+    variant: "paid-search",
+  },
+  {
+    id: "cinder-email",
+    title: "Cinder Coffee",
+    category: "Digital Marketing",
+    variant: "email-marketing",
+  },
+];
+
+export function WorkSampleComponents() {
+  const [activeCategory, setActiveCategory] = useState<WorkCategory>("All");
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const filteredSamples = useMemo(() => {
+    if (activeCategory === "All") return WORK_SAMPLES;
+    return WORK_SAMPLES.filter((item) => item.category === activeCategory);
+  }, [activeCategory]);
+
+  const activeItem =
+    selectedIndex !== null ? (filteredSamples[selectedIndex] ?? null) : null;
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowLeft") {
+        setSelectedIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + filteredSamples.length) % filteredSamples.length,
+        );
+      }
+      if (e.key === "ArrowRight") {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev + 1) % filteredSamples.length,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedIndex, filteredSamples.length]);
+
+  const handleCategorySelect = (category: WorkCategory) => {
+    setActiveCategory(category);
+    setSelectedIndex(null);
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <section id="work" className="min-h-screen px-4 py-16 md:px-6 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="text-sm font-medium tracking-wide text-primary">
+            Selected work
+          </p>
+
+          <h1 className="mt-3 max-w-2xl text-balance text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+            Work we&apos;re{" "}
+            <span className="font-serif font-medium italic">proud of</span>
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+            A look at the websites, SEO projects, creative work, marketing
+            campaigns, and digital solutions we&apos;ve created at Rivozen —
+            each one built around a business&apos;s specific goals and
+            challenges.
+          </p>
+        </Reveal>
+
+        {/* Mobile category dropdown */}
+        <div ref={dropdownRef} className="relative mt-8 md:hidden">
+          <button
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={mobileMenuOpen}
+            aria-label="Filter work samples by category"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300"
+          >
+            <span className="truncate">{activeCategory}</span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${
+                mobileMenuOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.ul
+                role="listbox"
+                aria-label="Work sample categories"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-xl border border-border bg-card p-1.5 shadow-lg"
+              >
+                {CATEGORIES.map((category) => {
+                  const isActive = activeCategory === category;
+
+                  return (
+                    <li key={category} role="none">
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        onClick={() => handleCategorySelect(category)}
+                        className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                          isActive
+                            ? "bg-primary text-black"
+                            : "text-slate-700 hover:bg-muted hover:text-foreground"
+                        }`}
+                      >
+                        <span>{category}</span>
+                        {isActive && <Check className="h-4 w-4 shrink-0" />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </motion.ul>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Desktop & tablet ManyPixels-style category filter buttons */}
+        <div
+          role="group"
+          aria-label="Filter work samples by category"
+          className="mt-10 hidden flex-wrap items-center gap-3 md:flex"
+        >
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => handleCategorySelect(category)}
+                className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-2xl px-5 py-2.5 text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? "bg-primary text-black"
+                    : "border border-border/80 bg-card text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:text-foreground"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ManyPixels-style 3-column framed image gallery */}
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filteredSamples.map((item, index) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  aria-label={`View ${item.title} (${item.category})`}
+                  className="group block w-full rounded-2xl border border-border/70 bg-card p-2.5 text-left shadow-[0_2px_12px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.14)]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-slate-100">
+                    <SampleVisual item={item} />
+
+                    {/* Subtle hover caption overlay */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent px-4 pb-3.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      <div>
+                        <p className="text-sm font-semibold text-white">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-white/80">{item.category}</p>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Simple fullscreen image preview modal */}
+      <AnimatePresence>
+        {activeItem && selectedIndex !== null && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => setSelectedIndex(null)}
+              className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-2xl"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-100">
+                <SampleVisual item={activeItem} />
+              </div>
+
+              <div className="mt-3 flex items-center justify-between gap-4 px-1.5 pb-1">
+                <div>
+                  <h2 className="text-base font-semibold text-foreground">
+                    {activeItem.title}
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    {activeItem.category}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {filteredSamples.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Previous image"
+                        onClick={() =>
+                          setSelectedIndex(
+                            (selectedIndex - 1 + filteredSamples.length) %
+                              filteredSamples.length,
+                          )
+                        }
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-slate-600 transition-colors hover:border-slate-300 hover:text-foreground"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next image"
+                        onClick={() =>
+                          setSelectedIndex(
+                            (selectedIndex + 1) % filteredSamples.length,
+                          )
+                        }
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-slate-600 transition-colors hover:border-slate-300 hover:text-foreground"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Close preview"
+                    onClick={() => setSelectedIndex(null)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-slate-600 transition-colors hover:border-slate-300 hover:text-foreground"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

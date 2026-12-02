@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, RevealItem, RevealStagger } from "@/components/custom/reveal";
 import { SmoothScroll } from "@/components/custom/smooth-scroll";
 import CommonHeroSection from "@/components/common/CommonHeroSection";
+import { WorkSampleComponents } from "@/components/custom/WorkPage/WorkSampleComponent";
 
 const projects = [
   {
@@ -113,7 +114,8 @@ export default function WorkPage() {
         />
 
         {/* Categories */}
-        <section className="border-y border-border bg-muted/30 px-4 py-5 md:px-6">
+        <WorkSampleComponents></WorkSampleComponents>
+        {/* <section className="border-y border-border bg-muted/30 px-4 py-5 md:px-6">
           <div className="mx-auto flex max-w-6xl flex-wrap gap-2">
             {categories.map((category, index) => (
               <button
@@ -128,7 +130,7 @@ export default function WorkPage() {
               </button>
             ))}
           </div>
-        </section>
+        </section> */}
 
         {/* Featured Work */}
         <section id="featured-work" className="px-4 py-20 md:px-6 md:py-28">
