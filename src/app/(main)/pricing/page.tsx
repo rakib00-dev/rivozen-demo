@@ -32,8 +32,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const plans = [
   {
     name: "Standard",
-    monthly: 2995,
-    yearly: 2495,
+    monthly: 1286,
+    yearly: 999, // 10% off
     desc: "One request at a time. Perfect for growing teams.",
     features: [
       "One active request",
@@ -46,8 +46,8 @@ const plans = [
   },
   {
     name: "Pro",
-    monthly: 4995,
-    yearly: 4295,
+    monthly: 2090, // 23% off
+    yearly: 1699,
     desc: "Two requests at a time. For fast-moving teams.",
     features: [
       "Two active requests",
