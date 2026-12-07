@@ -30,7 +30,7 @@ const WORK_SAMPLES: WorkSample[] = [
     id: "6-1",
     title: "6 1",
     category: "Design & Creative",
-    image: "./assets/images/design/6-1.png",
+    image: "./assets/images/design/6_1.webp",
   },
   {
     id: "bali",
@@ -69,10 +69,10 @@ const WORK_SAMPLES: WorkSample[] = [
     image: "./assets/images/design/design.webp",
   },
   {
-    id: "entreprenueur",
-    title: "Entreprenueur",
+    id: "entrepreneur",
+    title: "Entrepreneur",
     category: "Design & Creative",
-    image: "./assets/images/design/entreprenueur.webp",
+    image: "./assets/images/design/entrepreneur.webp",
   },
   {
     id: "fathers",
@@ -252,12 +252,12 @@ const WORK_SAMPLES: WorkSample[] = [
   //   category: "Paid Ads",
   //   image: "./assets/images/sample_veloce_ad_1796214592341.jpg",
   // },
-  {
-    id: "bloom",
-    title: "Bloom Co.",
-    category: "Digital Marketing",
-    image: "./assets/images/work_bloom_social_1796214589740.jpg",
-  },
+  // {
+  //   id: "bloom",
+  //   title: "Bloom Co.",
+  //   category: "Digital Marketing",
+  //   image: "./assets/images/paid_ads/work_bloom_social_1796214589740.jpg",
+  // },
 
   // seo
   {
