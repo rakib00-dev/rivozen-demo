@@ -54,10 +54,31 @@ const WORK_SAMPLES: WorkSample[] = [
     image: "./assets/images/web/framer_univrsity_website_design.png",
   },
   {
-    id: "jewelry_website_design_gold_and_diamond",
-    title: "jewelry website design gold and diamond",
+    id: "Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI",
+    title:
+      "Elegant Jewelry jewelry website design gold and diamond Website Design Luxury E Commerce UI",
     category: "Web & Tech",
-    image: "./assets/images/web/jewelry_website_design_gold_and_diamond.jpg",
+    image:
+      "./assets/images/web/Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI.jpg",
+  },
+  {
+    id: "Custom_Home_Builder_Website",
+    title: "Custom Home Builder Website",
+    category: "Web & Tech",
+    image: "./assets/images/web/Custom_Home_Builder_Website.png",
+  },
+  {
+    id: "construction_Custom_Home_Builder_Website_with_all_of_the_features",
+    title: "construction Custom Home Builder Website with all of the features",
+    category: "Web & Tech",
+    image:
+      "./assets/images/web/construction_Custom_Home_Builder_Website_with_all_of_the_features.jpg",
+  },
+  {
+    id: "Landing_page_for_Area_rental_platform",
+    title: "Landing page for Area rental platform",
+    category: "Web & Tech",
+    image: "./assets/images/web/Landing_page_for_Area_rental_platform.jpg",
   },
 
   {
