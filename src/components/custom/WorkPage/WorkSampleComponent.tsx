@@ -24,23 +24,47 @@ const WORK_SAMPLES: WorkSample[] = [
     category: "Design & Creative",
     image: "/src/assets/images/work_northwind_brand_1796214587059.jpg",
   },
+  // {
+  //   id: "roulodge",
+  //   title: "Highland Cabins",
+  //   category: "Web & Tech",
+  //   image: "/src/assets/images/sample_timber_lodge_1796214590800.jpg",
+  // },
+
+  // web
   {
-    id: "roulodge",
-    title: "Highland Cabins",
+    id: "slick_design_mordern_website_software_as_a_service",
+    title: "slick design mordern website software as a service",
     category: "Web & Tech",
-    image: "/src/assets/images/sample_timber_lodge_1796214590800.jpg",
+    image:
+      "./assets/images/web/slick_design_mordern_website_software_as_a_service.webp",
   },
+  {
+    id: "juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio",
+    title:
+      "juud healthcare skinecare MacBook Pro on Modern Folding Chair Minimalist Tech Studio",
+    category: "Web & Tech",
+    image:
+      "./assets/images/web/juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio.png",
+  },
+  {
+    id: "framer_univrsity_website_design",
+    title: "framer univrsity website design",
+    category: "Web & Tech",
+    image: "./assets/images/web/framer_univrsity_website_design.png",
+  },
+  {
+    id: "jewelry_website_design_gold_and_diamond",
+    title: "jewelry website design gold and diamond",
+    category: "Web & Tech",
+    image: "./assets/images/web/jewelry_website_design_gold_and_diamond.jpg",
+  },
+
   {
     id: "wander",
     title: "Wander",
     category: "Design & Creative",
     image: "/src/assets/images/work_wander_illustration_1796214590577.jpg",
-  },
-  {
-    id: "flowstate",
-    title: "Flowstate",
-    category: "Web & Tech",
-    image: "/src/assets/images/work_flowstate_web_1796214587582.jpg",
   },
   {
     id: "veloce",
@@ -54,6 +78,7 @@ const WORK_SAMPLES: WorkSample[] = [
     category: "Digital Marketing",
     image: "/src/assets/images/work_bloom_social_1796214589740.jpg",
   },
+  // seo
   {
     id: "Best-SEO-expert-in-Bangladesh-rivozen",
     title: "Best SEO expert in Bangladesh rivozen",
@@ -88,13 +113,14 @@ const WORK_SAMPLES: WorkSample[] = [
     id: "Showing-Google-Search Console-SEO-Results",
     title: "Showing Google Search Console SEO Results",
     category: "SEO",
-    image: "./assets/images/seo/Showing_Google_Search_Console_SEO_Results.jpeg",
+    image: "./assets/images/seo/Showing_Google_Search_Console_SEO_Result.jpeg",
   },
   {
     id: "Showing_Google_Search_Console_SEO_Results_2",
     title: "Showing Google Search Console SEO Results 2",
     category: "SEO",
-    image: "./assets/images/seo/Showing_Google_Search_Console_SEO_Results.jpeg",
+    image:
+      "./assets/images/seo/Showing_Google_Search_Console_SEO_Results_2.jpeg",
   },
   // {
   //   id: "vanguard-seo",
@@ -356,9 +382,9 @@ export function WorkSampleComponents() {
 
               <div className="mt-3 flex items-center justify-between gap-4 px-1.5 pb-1">
                 <div>
-                  <h2 className="text-base font-semibold text-foreground">
+                  {/* <h2 className="text-base font-semibold text-foreground">
                     {activeItem.title}
-                  </h2>
+                  </h2> */}{" "}
                   <p className="text-xs text-muted-foreground">
                     {activeItem.category}
                   </p>
