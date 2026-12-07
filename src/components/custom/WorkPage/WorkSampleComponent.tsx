@@ -55,11 +55,53 @@ const WORK_SAMPLES: WorkSample[] = [
     image: "/src/assets/images/work_bloom_social_1796214589740.jpg",
   },
   {
-    id: "vanguard-seo",
-    title: "Vanguard Health",
+    id: "Best-SEO-expert-in-Bangladesh-rivozen",
+    title: "Best SEO expert in Bangladesh rivozen",
     category: "SEO",
-    variant: "seo-growth",
+    image: "./assets/images/seo/Best-SEO-expert-in-Bangladesh-rivozen.png",
   },
+  {
+    id: "rivozen-Local-SEO-Expert",
+    title: "rivozen Local SEO Expert",
+    category: "SEO",
+    image: "./assets/images/seo/rivozen-Local-SEO-Expert.png",
+  },
+  {
+    id: "rivozen-SEO-Expert",
+    title: "rivozen SEO Expert",
+    category: "SEO",
+    image: "./assets/images/seo/rivozen-SEO-Expert.png",
+  },
+  {
+    id: "rivozen-SEO-Expert-2",
+    title: "rivozen SEO Expert 2",
+    category: "SEO",
+    image: "./assets/images/seo/rivozen-SEO-Expert2.png",
+  },
+  {
+    id: "SEO-Expert-rivozen-Banglades-2",
+    title: "SEO Expert rivozen Banglades 2",
+    category: "SEO",
+    image: "./assets/images/seo/SEO-Expert-rivozen-Banglades-2.png",
+  },
+  {
+    id: "Showing-Google-Search Console-SEO-Results",
+    title: "Showing Google Search Console SEO Results",
+    category: "SEO",
+    image: "./assets/images/seo/Showing_Google_Search_Console_SEO_Results.jpeg",
+  },
+  {
+    id: "Showing_Google_Search_Console_SEO_Results_2",
+    title: "Showing Google Search Console SEO Results 2",
+    category: "SEO",
+    image: "./assets/images/seo/Showing_Google_Search_Console_SEO_Results.jpeg",
+  },
+  // {
+  //   id: "vanguard-seo",
+  //   title: "Vanguard Health",
+  //   category: "SEO",
+  //   variant: "seo-growth",
+  // },
   {
     id: "folio-ads",
     title: "Folio Treasury",
@@ -269,9 +311,9 @@ export function WorkSampleComponents() {
                     {/* Subtle hover caption overlay */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent px-4 pb-3.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       <div>
-                        <p className="text-sm font-semibold text-white">
+                        {/* <p className="text-sm font-semibold text-white">
                           {item.title}
-                        </p>
+                        </p> */}
                         <p className="text-xs text-white/80">{item.category}</p>
                       </div>
                     </div>
