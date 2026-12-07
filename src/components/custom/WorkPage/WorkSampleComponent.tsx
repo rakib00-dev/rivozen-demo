@@ -14,21 +14,186 @@ const CATEGORIES: WorkCategory[] = [
   "Design & Creative",
   "SEO",
   "Paid Ads",
-  "Digital Marketing",
+  // "Digital Marketing",
 ];
 
 const WORK_SAMPLES: WorkSample[] = [
+  // design
   {
     id: "northwind",
     title: "Northwind",
     category: "Design & Creative",
-    image: "/src/assets/images/work_northwind_brand_1796214587059.jpg",
+    image:
+      "./assets/images/design/slide_12_Stop_Selling_Deliverables_Sell_Results.png",
   },
+  {
+    id: "6-1",
+    title: "6 1",
+    category: "Design & Creative",
+    image: "./assets/images/design/6-1.png",
+  },
+  {
+    id: "bali",
+    title: "Bali",
+    category: "Design & Creative",
+    image: "./assets/images/design/bali.webp",
+  },
+  {
+    id: "binge",
+    title: "Binge",
+    category: "Design & Creative",
+    image: "./assets/images/design/binge.webp",
+  },
+  {
+    id: "business",
+    title: "Business",
+    category: "Design & Creative",
+    image: "./assets/images/design/business.webp",
+  },
+  {
+    id: "coffee",
+    title: "Coffee",
+    category: "Design & Creative",
+    image: "./assets/images/design/coffee.webp",
+  },
+  {
+    id: "collagen",
+    title: "Collagen",
+    category: "Design & Creative",
+    image: "./assets/images/design/collagen.webp",
+  },
+  {
+    id: "design",
+    title: "Design",
+    category: "Design & Creative",
+    image: "./assets/images/design/design.webp",
+  },
+  {
+    id: "entreprenueur",
+    title: "Entreprenueur",
+    category: "Design & Creative",
+    image: "./assets/images/design/entreprenueur.webp",
+  },
+  {
+    id: "fathers",
+    title: "Fathers",
+    category: "Design & Creative",
+    image: "./assets/images/design/fathers.webp",
+  },
+  {
+    id: "ferret",
+    title: "Ferret",
+    category: "Design & Creative",
+    image: "./assets/images/design/ferret.webp",
+  },
+  {
+    id: "furniture",
+    title: "Furniture",
+    category: "Design & Creative",
+    image: "./assets/images/design/furniture.webp",
+  },
+  {
+    id: "health",
+    title: "Health",
+    category: "Design & Creative",
+    image: "./assets/images/design/health.webp",
+  },
+  {
+    id: "high",
+    title: "High",
+    category: "Design & Creative",
+    image: "./assets/images/design/high.webp",
+  },
+  {
+    id: "kombuchia",
+    title: "Kombuchia",
+    category: "Design & Creative",
+    image: "./assets/images/design/kombuchia.webp",
+  },
+  {
+    id: "limited",
+    title: "Limited",
+    category: "Design & Creative",
+    image: "./assets/images/design/limited.webp",
+  },
+  {
+    id: "lubhasadh",
+    title: "Lubhasadh",
+    category: "Design & Creative",
+    image: "./assets/images/design/lubhasadh.webp",
+  },
+  {
+    id: "morning",
+    title: "Morning",
+    category: "Design & Creative",
+    image: "./assets/images/design/morning.webp",
+  },
+  {
+    id: "nymph",
+    title: "Nymph",
+    category: "Design & Creative",
+    image: "./assets/images/design/nymph.webp",
+  },
+  {
+    id: "offers",
+    title: "Offers",
+    category: "Design & Creative",
+    image: "./assets/images/design/offers.webp",
+  },
+  {
+    id: "proper",
+    title: "Proper",
+    category: "Design & Creative",
+    image: "./assets/images/design/proper.webp",
+  },
+  {
+    id: "ruggable",
+    title: "Ruggable",
+    category: "Design & Creative",
+    image: "./assets/images/design/ruggable.webp",
+  },
+  {
+    id: "salsa",
+    title: "Salsa",
+    category: "Design & Creative",
+    image: "./assets/images/design/salsa.webp",
+  },
+  {
+    id: "stout",
+    title: "Stout",
+    category: "Design & Creative",
+    image: "./assets/images/design/stout.webp",
+  },
+  {
+    id: "tagline",
+    title: "Tagline",
+    category: "Design & Creative",
+    image: "./assets/images/design/tagline.webp",
+  },
+  {
+    id: "yaysay",
+    title: "Yaysay",
+    category: "Design & Creative",
+    image: "./assets/images/design/yaysay.webp",
+  },
+
+  {
+    id: "SOMD_Repairs_Home_Repairs_Done_Right",
+    title: "SOMD Repairs Home Repairs Done Right",
+    category: "Design & Creative",
+    image: "./assets/images/design/SOMD_Repairs_Home_Repairs_Done_Right.png",
+  },
+  // {
+  //   id: "wander",
+  //   title: "Wander",
+  //   category: "Design & Creative",
+  //   image: "./assets/images/work_wander_illustration_1796214590577.jpg",
+  // },
   // {
   //   id: "roulodge",
   //   title: "Highland Cabins",
   //   category: "Web & Tech",
-  //   image: "/src/assets/images/sample_timber_lodge_1796214590800.jpg",
+  //   image: "./assets/images/sample_timber_lodge_1796214590800.jpg",
   // },
 
   // web
@@ -81,24 +246,19 @@ const WORK_SAMPLES: WorkSample[] = [
     image: "./assets/images/web/Landing_page_for_Area_rental_platform.jpg",
   },
 
-  {
-    id: "wander",
-    title: "Wander",
-    category: "Design & Creative",
-    image: "/src/assets/images/work_wander_illustration_1796214590577.jpg",
-  },
-  {
-    id: "veloce",
-    title: "Veloce Running",
-    category: "Paid Ads",
-    image: "/src/assets/images/sample_veloce_ad_1796214592341.jpg",
-  },
+  // {
+  //   id: "veloce",
+  //   title: "Veloce Running",
+  //   category: "Paid Ads",
+  //   image: "./assets/images/sample_veloce_ad_1796214592341.jpg",
+  // },
   {
     id: "bloom",
     title: "Bloom Co.",
     category: "Digital Marketing",
-    image: "/src/assets/images/work_bloom_social_1796214589740.jpg",
+    image: "./assets/images/work_bloom_social_1796214589740.jpg",
   },
+
   // seo
   {
     id: "Best-SEO-expert-in-Bangladesh-rivozen",
@@ -149,18 +309,80 @@ const WORK_SAMPLES: WorkSample[] = [
   //   category: "SEO",
   //   variant: "seo-growth",
   // },
+
+  // paid ads
   {
-    id: "folio-ads",
-    title: "Folio Treasury",
+    id: "Crypto",
+    title: "Crypto",
     category: "Paid Ads",
-    variant: "paid-search",
+    image: "./assets/images/paid_ads/Crypto.webp",
   },
   {
-    id: "cinder-email",
-    title: "Cinder Coffee",
-    category: "Digital Marketing",
-    variant: "email-marketing",
+    id: "food",
+    title: "food",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/food.webp",
   },
+  {
+    id: "interview",
+    title: "interview",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/interview.webp",
+  },
+  {
+    id: "realestate",
+    title: "realestate",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/realestate.webp",
+  },
+  {
+    id: "sage",
+    title: "sage",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/sage.webp",
+  },
+  {
+    id: "silk",
+    title: "silk",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/silk.webp",
+  },
+  {
+    id: "sumbit",
+    title: "sumbit",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/sumbit.webp",
+  },
+  {
+    id: "tasks",
+    title: "tasks",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/tasks.webp",
+  },
+  {
+    id: "victim",
+    title: "victim",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/victim.webp",
+  },
+  {
+    id: "Win",
+    title: "Win",
+    category: "Paid Ads",
+    image: "./assets/images/paid_ads/Win.webp",
+  },
+  // {
+  //   id: "folio-ads",
+  //   title: "Folio Treasury",
+  //   category: "Paid Ads",
+  //   variant: "paid-search",
+  // },
+  // {
+  //   id: "cinder-email",
+  //   title: "Cinder Coffee",
+  //   category: "Digital Marketing",
+  //   variant: "email-marketing",
+  // },
 ];
 
 export function WorkSampleComponents() {
