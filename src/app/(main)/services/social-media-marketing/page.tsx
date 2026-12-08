@@ -186,24 +186,24 @@ export default function SocialMediaMarketing() {
 
 const process = [
   {
-    title: "Your brand feels inconsistent.",
+    title: "Understand.",
     solution:
-      "We build a clear brand identity and visual system so your business looks intentional and professional across every channel - web, social, SEO and ads.",
+      "We learn about your business, audience, goals, and current social profiles, and look at what your competitors are doing, so we know where you can stand out.",
   },
   {
-    title: "Your website isn't converting.",
+    title: "Strategize",
     solution:
-      "We combine web design, development, and CRO to simplify the experience, strengthen your visual hierarchy, and turn more visitors into leads and sales.",
+      "We choose the right platforms, set clear goals, and build a content plan with themes and formats, so every post has a purpose.",
   },
   {
-    title: "Your marketing isn't driving growth.",
+    title: "Create & Engage",
     solution:
-      "We become an extension of your team - running SEO, GEO, AEO, paid advertising, and content & creative campaigns that deliver measurable, sustainable growth.",
+      "We create your posts, reels, and stories in your brand voice, and share drafts for your approval before anything goes live. We publish on a steady schedule and reply to comments and messages, so your audience feels heard and your channels stay active.",
   },
   {
-    title: "You have a great idea but don't know where to start.",
+    title: "Measure",
     solution:
-      "We turn early ideas into a clear business growth strategy and a practical roadmap. aligning design, marketing, and execution from day one. ",
+      "You get clear reports on reach, engagement, website clicks, and leads, and we use the data to improve what we post next.",
   },
 ];
 
