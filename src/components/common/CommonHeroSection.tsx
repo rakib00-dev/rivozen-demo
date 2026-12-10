@@ -42,7 +42,7 @@ export default function CommonHeroSection({
       <div className="pointer-events-none absolute left-0 top-0 h-full w-full">
         <Image
           alt=""
-          src="/bg-gradient.svg"
+          src="/bg_gradient.svg"
           width={0}
           loading="eager"
           height={0}

@@ -142,7 +142,7 @@ export default function ContactPage() {
                   <div className="relative overflow-hidden border-b border-border p-6 md:p-8 lg:border-b-0 lg:border-r lg:p-10">
                     <div className="pointer-events-none absolute inset-0">
                       <Image
-                        src="/bg-gradient.svg"
+                        src="/bg_gradient.svg"
                         alt=""
                         loading="eager"
                         fill

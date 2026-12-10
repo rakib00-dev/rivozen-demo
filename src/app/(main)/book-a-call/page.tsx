@@ -160,7 +160,7 @@ function BookingSection() {
                 {/* Background */}
                 <div className="pointer-events-none absolute inset-0">
                   <Image
-                    src="/bg-gradient.svg"
+                    src="/bg_gradient.svg"
                     alt=""
                     fill
                     className="object-cover opacity-60"

@@ -17,7 +17,7 @@ export function Hero() {
       <div className="absolute left-0 top-0 z-1">
         <Image
           alt="bg-overlay"
-          src={"/bg-gradient.svg"}
+          src={"/bg_gradient.svg"}
           width={0}
           height={0}
           className="w-full h-full"

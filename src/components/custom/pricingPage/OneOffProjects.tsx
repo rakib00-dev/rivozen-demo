@@ -23,7 +23,7 @@ export default function OneOffProjects() {
             <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 md:p-10 lg:p-14">
               <div className="pointer-events-none absolute inset-0">
                 <Image
-                  src="/bg-gradient.svg"
+                  src="/bg_gradient.svg"
                   alt=""
                   fill
                   className="object-cover opacity-40"
