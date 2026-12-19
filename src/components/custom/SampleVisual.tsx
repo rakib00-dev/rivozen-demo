@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useState } from "react";
 
 export type WorkCategory =
@@ -21,13 +22,17 @@ export function SampleVisual({ item }: { item: WorkSample }) {
 
   if (item.image && !imgError) {
     return (
-      <img
-        src={item.image}
-        alt={`${item.title} — ${item.category}`}
-        referrerPolicy="no-referrer"
-        onError={() => setImgError(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-      />
+      <div className="relative h-64 w-full overflow-hidden">
+        <Image
+          src={item.image}
+          alt={`${item.title} — ${item.category}`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+        />
+      </div>
     );
   }
 
