@@ -1,22 +1,23 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "img.freepik.com",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.prod.website-files.com",
-        port: "",
-        pathname: "/**",
-      },
-    ],
-  },
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var nextConfig = {
+    /* config options here */
+    output: "standalone",
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "cdn.prod.website-files.com",
+                port: "",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "cdn.prod.website-files.com",
+                port: "",
+                pathname: "/**",
+            },
+        ],
+    },
 };
-
-export default nextConfig;
+exports.default = nextConfig;
