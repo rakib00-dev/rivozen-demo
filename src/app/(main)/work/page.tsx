@@ -16,7 +16,7 @@ const projects = [
     category: "Brand Identity",
     description:
       "A complete visual identity designed to give a growing lifestyle brand a confident and recognizable presence.",
-    image: "/work-brand.png",
+    image: "/work_brand.png",
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
@@ -25,7 +25,7 @@ const projects = [
     category: "Web & Product",
     description:
       "A conversion-focused digital experience designed around clarity, usability, and a strong visual system.",
-    image: "/work-web.png",
+    image: "/work_web.png",
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
@@ -34,7 +34,7 @@ const projects = [
     category: "Social & Content",
     description:
       "A flexible social design system built to keep content consistent, engaging, and instantly recognizable.",
-    image: "/work-social.png",
+    image: "/work_social.png",
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
@@ -43,7 +43,7 @@ const projects = [
     category: "Illustration",
     description:
       "A playful illustration direction created to bring personality and visual storytelling into the brand.",
-    image: "/work-illustration.png",
+    image: "/work_illustration.png",
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
