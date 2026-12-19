@@ -269,7 +269,7 @@ const WORK_SAMPLES: WorkSample[] = [
     id: "rivozen-Local-SEO-Expert",
     title: "rivozen Local SEO Expert",
     category: "SEO",
-    image: "/images/seo/rivozen-Local-SEO-Expert.png",
+    image: "/images/seo/rivozenlocalseoexpert.png",
   },
   {
     id: "rivozen-SEO-Expert",
