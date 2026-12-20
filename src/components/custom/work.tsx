@@ -1,5 +1,7 @@
 "use client";
 
+import image from "@/public/work_brand.png";
+
 import Image from "next/image";
 import { Reveal, RevealStagger, RevealItem } from "./reveal";
 import { ArrowUpRight } from "lucide-react";
@@ -8,28 +10,28 @@ const projects = [
   {
     title: "Northwind",
     category: "Brand Identity",
-    image: "./work_brand.png",
+    image: image,
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
   {
     title: "Flowstate",
     category: "Web & Product",
-    image: "./work_web.png",
+    image: "/work_web.png",
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Bloom Co.",
     category: "Social Media",
-    image: "./work_social.png",
+    image: "/work_social.png",
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Wander",
     category: "Illustration",
-    image: "./work_illustration.png",
+    image: "/work_illustration.png",
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
