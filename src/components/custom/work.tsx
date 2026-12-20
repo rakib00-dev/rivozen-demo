@@ -1,6 +1,9 @@
 "use client";
 
-import image from "@/public/work_brand.png";
+import workBrandImg from "@/public/work_brand.png";
+import workWebImg from "@/public/work_web.png";
+import workSocialImg from "@/public/work_social.png";
+import workIllustrationImg from "@/public/work_illustration.png";
 
 import Image from "next/image";
 import { Reveal, RevealStagger, RevealItem } from "./reveal";
@@ -10,28 +13,28 @@ const projects = [
   {
     title: "Northwind",
     category: "Brand Identity",
-    image: image,
+    image: workBrandImg,
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
   {
     title: "Flowstate",
     category: "Web & Product",
-    image: "/work_web.png",
+    image: workWebImg,
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Bloom Co.",
     category: "Social Media",
-    image: "/work_social.png",
+    image: workSocialImg,
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Wander",
     category: "Illustration",
-    image: "/work_illustration.png",
+    image: workIllustrationImg,
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
