@@ -2,9 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
-
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+
+import bgOverlayImg from "@/public/bg_gradient.svg";
 import { Reveal } from "../custom/reveal";
 import { Button } from "../ui/button";
 
@@ -42,7 +43,7 @@ export default function CommonHeroSection({
       <div className="pointer-events-none absolute left-0 top-0 h-full w-full">
         <Image
           alt=""
-          src="/bg_gradient.svg"
+          src={bgOverlayImg}
           width={0}
           loading="eager"
           height={0}

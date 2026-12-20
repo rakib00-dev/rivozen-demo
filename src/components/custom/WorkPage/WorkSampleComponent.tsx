@@ -17,191 +17,236 @@ const CATEGORIES: WorkCategory[] = [
   // "Digital Marketing",
 ];
 
+// design (27)
+import slide_12_Stop_Selling_Deliverables_Sell_Results from "@/public/images/design/slide_12_Stop_Selling_Deliverables_Sell_Results.png";
+import img_6_1 from "@/public/images/design/6_1.webp";
+import Bali from "@/public/images/design/Bali.webp";
+import Binge from "@/public/images/design/Binge.webp";
+import business from "@/public/images/design/business.webp";
+import Coffee from "@/public/images/design/Coffee.webp";
+import Collagen from "@/public/images/design/Collagen.webp";
+import Design from "@/public/images/design/Design.webp";
+import Entrepreneur from "@/public/images/design/Entrepreneur.webp";
+import Fathers from "@/public/images/design/Fathers.webp";
+import Ferret from "@/public/images/design/Ferret.webp";
+import Furniture from "@/public/images/design/Furniture.webp";
+import Health from "@/public/images/design/Health.webp";
+import High from "@/public/images/design/High.webp";
+import Kombuchia from "@/public/images/design/Kombuchia.webp";
+import Limited from "@/public/images/design/Limited.webp";
+import Lubhasadh from "@/public/images/design/Lubhasadh.webp";
+import Morning from "@/public/images/design/Morning.webp";
+import Nymph from "@/public/images/design/Nymph.webp";
+import Offers from "@/public/images/design/Offers.webp";
+import Proper from "@/public/images/design/Proper.webp";
+import Ruggable from "@/public/images/design/Ruggable.webp";
+import Salsa from "@/public/images/design/Salsa.webp";
+import stout from "@/public/images/design/Stout.webp";
+import Tagline from "@/public/images/design/Tagline.webp";
+import Yaysay from "@/public/images/design/Yaysay.webp";
+import SOMD_Repairs_Home_Repairs_Done_Right from "@/public/images/design/SOMD_Repairs_Home_Repairs_Done_Right.png";
+
+// web (7)
+import slick_design_mordern_website_software_as_a_service from "@/public/images/web/slick_design_mordern_website_software_as_a_service.webp";
+import juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio from "@/public/images/web/juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio.png";
+import framer_univrsity_website_design from "@/public/images/web/framer_univrsity_website_design.png";
+import Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI from "@/public/images/web/Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI.jpg";
+import Custom_Home_Builder_Website from "@/public/images/web/Custom_Home_Builder_Website.png";
+import construction_Custom_Home_Builder_Website_with_all_of_the_features from "@/public/images/web/construction_Custom_Home_Builder_Website_with_all_of_the_features.jpg";
+import Landing_page_for_Area_rental_platform from "@/public/images/web/Landing_page_for_Area_rental_platform.jpg";
+
+// seo (7)
+import Best_SEO_expert_in_Bangladesh_rivozen from "@/public/images/seo/Best-SEO-expert-in-Bangladesh-rivozen.png";
+import rivozenlocalseoexpert from "@/public/images/seo/rivozenlocalseoexpert.png";
+import rivozen_SEO_Expert from "@/public/images/seo/rivozen-SEO-Expert.png";
+import rivozen_SEO_Expert2 from "@/public/images/seo/rivozen-SEO-Expert2.png";
+import SEO_Expert_rivozen_Banglades_2 from "@/public/images/seo/SEO-Expert-rivozen-Banglades-2.png";
+import Showing_Google_Search_Console_SEO_Result from "@/public/images/seo/Showing_Google_Search_Console_SEO_Result.jpeg";
+import Showing_Google_Search_Console_SEO_Results_2 from "@/public/images/seo/Showing_Google_Search_Console_SEO_Results_2.jpeg";
+
+// paid ads (10)
+import Crypto from "@/public/images/paid_ads/Crypto.webp";
+import food from "@/public/images/paid_ads/food.webp";
+import interview from "@/public/images/paid_ads/interview.webp";
+import realestate from "@/public/images/paid_ads/realestate.webp";
+import sage from "@/public/images/paid_ads/sage.webp";
+import silk from "@/public/images/paid_ads/silk.webp";
+import sumbit from "@/public/images/paid_ads/sumbit.webp";
+import tasks from "@/public/images/paid_ads/tasks.webp";
+import victim from "@/public/images/paid_ads/victim.webp";
+import Win from "@/public/images/paid_ads/win.webp";
+
 const WORK_SAMPLES: WorkSample[] = [
   // design
   {
     id: "northwind",
     title: "Northwind",
     category: "Design & Creative",
-    image: "/images/design/slide_12_Stop_Selling_Deliverables_Sell_Results.png",
+    image: slide_12_Stop_Selling_Deliverables_Sell_Results,
   },
   {
     id: "6-1",
     title: "6 1",
     category: "Design & Creative",
-    image: "/images/design/6_1.webp",
+    image: img_6_1,
   },
   {
     id: "bali",
     title: "Bali",
     category: "Design & Creative",
-    image: "/images/design/Bali.webp",
+    image: Bali,
   },
   {
     id: "binge",
     title: "Binge",
     category: "Design & Creative",
-    image: "/images/design/Binge.webp",
+    image: Binge,
   },
   {
     id: "business",
     title: "Business",
     category: "Design & Creative",
-    image: "/images/design/business.webp",
+    image: business,
   },
   {
     id: "coffee",
     title: "Coffee",
     category: "Design & Creative",
-    image: "/images/design/Coffee.webp",
+    image: Coffee,
   },
   {
     id: "collagen",
     title: "Collagen",
     category: "Design & Creative",
-    image: "/images/design/Collagen.webp",
+    image: Collagen,
   },
   {
     id: "design",
     title: "Design",
     category: "Design & Creative",
-    image: "/images/design/Design.webp",
+    image: Design,
   },
   {
     id: "entrepreneur",
     title: "Entrepreneur",
     category: "Design & Creative",
-    image: "/images/design/Entrepreneur.webp",
+    image: Entrepreneur,
   },
   {
     id: "fathers",
     title: "Fathers",
     category: "Design & Creative",
-    image: "/images/design/Fathers.webp",
+    image: Fathers,
   },
   {
     id: "ferret",
     title: "Ferret",
     category: "Design & Creative",
-    image: "/images/design/Ferret.webp",
+    image: Ferret,
   },
   {
     id: "furniture",
     title: "Furniture",
     category: "Design & Creative",
-    image: "/images/design/Furniture.webp",
+    image: Furniture,
   },
   {
     id: "health",
     title: "Health",
     category: "Design & Creative",
-    image: "/images/design/Health.webp",
+    image: Health,
   },
   {
     id: "high",
     title: "High",
     category: "Design & Creative",
-    image: "/images/design/High.webp",
+    image: High,
   },
   {
     id: "kombuchia",
     title: "Kombuchia",
     category: "Design & Creative",
-    image: "/images/design/Kombuchia.webp",
+    image: Kombuchia,
   },
   {
     id: "limited",
     title: "Limited",
     category: "Design & Creative",
-    image: "/images/design/Limited.webp",
+    image: Limited,
   },
   {
     id: "lubhasadh",
     title: "Lubhasadh",
     category: "Design & Creative",
-    image: "/images/design/Lubhasadh.webp",
+    image: Lubhasadh,
   },
   {
     id: "morning",
     title: "Morning",
     category: "Design & Creative",
-    image: "/images/design/Morning.webp",
+    image: Morning,
   },
   {
     id: "nymph",
     title: "Nymph",
     category: "Design & Creative",
-    image: "/images/design/Nymph.webp",
+    image: Nymph,
   },
   {
     id: "offers",
     title: "Offers",
     category: "Design & Creative",
-    image: "/images/design/Offers.webp",
+    image: Offers,
   },
   {
     id: "proper",
     title: "Proper",
     category: "Design & Creative",
-    image: "/images/design/Proper.webp",
+    image: Proper,
   },
   {
     id: "ruggable",
     title: "Ruggable",
     category: "Design & Creative",
-    image: "/images/design/Ruggable.webp",
+    image: Ruggable,
   },
   {
     id: "salsa",
     title: "Salsa",
     category: "Design & Creative",
-    image: "/images/design/Salsa.webp",
+    image: Salsa,
   },
   {
     id: "stout",
     title: "Stout",
     category: "Design & Creative",
-    image: "/images/design/stout.webp",
+    image: stout,
   },
   {
     id: "tagline",
     title: "Tagline",
     category: "Design & Creative",
-    image: "/images/design/Tagline.webp",
+    image: Tagline,
   },
   {
     id: "yaysay",
     title: "Yaysay",
     category: "Design & Creative",
-    image: "/images/design/Yaysay.webp",
+    image: Yaysay,
   },
-
   {
     id: "SOMD_Repairs_Home_Repairs_Done_Right",
     title: "SOMD Repairs Home Repairs Done Right",
     category: "Design & Creative",
-    image: "/images/design/SOMD_Repairs_Home_Repairs_Done_Right.png",
+    image: SOMD_Repairs_Home_Repairs_Done_Right,
   },
-  // {
-  //   id: "wander",
-  //   title: "Wander",
-  //   category: "Design & Creative",
-  //   image: "/images/work_wander_illustration_1796214590577.jpg",
-  // },
-  // {
-  //   id: "roulodge",
-  //   title: "Highland Cabins",
-  //   category: "Web & Tech",
-  //   image: "/images/sample_timber_lodge_1796214590800.jpg",
-  // },
 
   // web
   {
     id: "slick_design_mordern_website_software_as_a_service",
     title: "slick design mordern website software as a service",
     category: "Web & Tech",
-    image:
-      "/images/web/slick_design_mordern_website_software_as_a_service.webp",
+    image: slick_design_mordern_website_software_as_a_service,
   },
   {
     id: "juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio",
@@ -209,13 +254,13 @@ const WORK_SAMPLES: WorkSample[] = [
       "juud healthcare skinecare MacBook Pro on Modern Folding Chair Minimalist Tech Studio",
     category: "Web & Tech",
     image:
-      "/images/web/juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio.png",
+      juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio,
   },
   {
     id: "framer_univrsity_website_design",
     title: "framer univrsity website design",
     category: "Web & Tech",
-    image: "/images/web/framer_univrsity_website_design.png",
+    image: framer_univrsity_website_design,
   },
   {
     id: "Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI",
@@ -223,164 +268,132 @@ const WORK_SAMPLES: WorkSample[] = [
       "Elegant Jewelry jewelry website design gold and diamond Website Design Luxury E Commerce UI",
     category: "Web & Tech",
     image:
-      "/images/web/Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI.jpg",
+      Elegant_Jewelry_jewelry_website_design_gold_and_diamond_Website_Design_Luxury_E_Commerce_UI,
   },
   {
     id: "Custom_Home_Builder_Website",
     title: "Custom Home Builder Website",
     category: "Web & Tech",
-    image: "/images/web/Custom_Home_Builder_Website.png",
+    image: Custom_Home_Builder_Website,
   },
   {
     id: "construction_Custom_Home_Builder_Website_with_all_of_the_features",
     title: "construction Custom Home Builder Website with all of the features",
     category: "Web & Tech",
-    image:
-      "/images/web/construction_Custom_Home_Builder_Website_with_all_of_the_features.jpg",
+    image: construction_Custom_Home_Builder_Website_with_all_of_the_features,
   },
   {
     id: "Landing_page_for_Area_rental_platform",
     title: "Landing page for Area rental platform",
     category: "Web & Tech",
-    image: "/images/web/Landing_page_for_Area_rental_platform.jpg",
+    image: Landing_page_for_Area_rental_platform,
   },
-
-  // {
-  //   id: "veloce",
-  //   title: "Veloce Running",
-  //   category: "Paid Ads",
-  //   image: "/images/sample_veloce_ad_1796214592341.jpg",
-  // },
-  // {
-  //   id: "bloom",
-  //   title: "Bloom Co.",
-  //   category: "Digital Marketing",
-  //   image: "/images/paid_ads/work_bloom_social_1796214589740.jpg",
-  // },
 
   // seo
   {
     id: "Best-SEO-expert-in-Bangladesh-rivozen",
     title: "Best SEO expert in Bangladesh rivozen",
     category: "SEO",
-    image: "/images/seo/Best-SEO-expert-in-Bangladesh-rivozen.png",
+    image: Best_SEO_expert_in_Bangladesh_rivozen,
   },
   {
     id: "rivozen-Local-SEO-Expert",
     title: "rivozen Local SEO Expert",
     category: "SEO",
-    image: "/images/seo/rivozenlocalseoexpert.png",
+    image: rivozenlocalseoexpert,
   },
   {
     id: "rivozen-SEO-Expert",
     title: "rivozen SEO Expert",
     category: "SEO",
-    image: "/images/seo/rivozen-SEO-Expert.png",
+    image: rivozen_SEO_Expert,
   },
   {
     id: "rivozen-SEO-Expert-2",
     title: "rivozen SEO Expert 2",
     category: "SEO",
-    image: "/images/seo/rivozen-SEO-Expert2.png",
+    image: rivozen_SEO_Expert2,
   },
   {
     id: "SEO-Expert-rivozen-Banglades-2",
     title: "SEO Expert rivozen Banglades 2",
     category: "SEO",
-    image: "/images/seo/SEO-Expert-rivozen-Banglades-2.png",
+    image: SEO_Expert_rivozen_Banglades_2,
   },
   {
     id: "Showing-Google-Search Console-SEO-Results",
     title: "Showing Google Search Console SEO Results",
     category: "SEO",
-    image: "/images/seo/Showing_Google_Search_Console_SEO_Result.jpeg",
+    image: Showing_Google_Search_Console_SEO_Result,
   },
   {
     id: "Showing_Google_Search_Console_SEO_Results_2",
     title: "Showing Google Search Console SEO Results 2",
     category: "SEO",
-    image: "/images/seo/Showing_Google_Search_Console_SEO_Results_2.jpeg",
+    image: Showing_Google_Search_Console_SEO_Results_2,
   },
-  // {
-  //   id: "vanguard-seo",
-  //   title: "Vanguard Health",
-  //   category: "SEO",
-  //   variant: "seo-growth",
-  // },
 
   // paid ads
   {
     id: "Crypto",
     title: "Crypto",
     category: "Paid Ads",
-    image: "/images/paid_ads/Crypto.webp",
+    image: Crypto,
   },
   {
     id: "food",
     title: "food",
     category: "Paid Ads",
-    image: "/images/paid_ads/food.webp",
+    image: food,
   },
   {
     id: "interview",
     title: "interview",
     category: "Paid Ads",
-    image: "/images/paid_ads/interview.webp",
+    image: interview,
   },
   {
     id: "realestate",
     title: "realestate",
     category: "Paid Ads",
-    image: "/images/paid_ads/realestate.webp",
+    image: realestate,
   },
   {
     id: "sage",
     title: "sage",
     category: "Paid Ads",
-    image: "/images/paid_ads/sage.webp",
+    image: sage,
   },
   {
     id: "silk",
     title: "silk",
     category: "Paid Ads",
-    image: "/images/paid_ads/silk.webp",
+    image: silk,
   },
   {
     id: "sumbit",
     title: "sumbit",
     category: "Paid Ads",
-    image: "/images/paid_ads/sumbit.webp",
+    image: sumbit,
   },
   {
     id: "tasks",
     title: "tasks",
     category: "Paid Ads",
-    image: "/images/paid_ads/tasks.webp",
+    image: tasks,
   },
   {
     id: "victim",
     title: "victim",
     category: "Paid Ads",
-    image: "/images/paid_ads/victim.webp",
+    image: victim,
   },
   {
     id: "Win",
     title: "Win",
     category: "Paid Ads",
-    image: "/images/paid_ads/Win.webp",
+    image: Win,
   },
-  // {
-  //   id: "folio-ads",
-  //   title: "Folio Treasury",
-  //   category: "Paid Ads",
-  //   variant: "paid-search",
-  // },
-  // {
-  //   id: "cinder-email",
-  //   title: "Cinder Coffee",
-  //   category: "Digital Marketing",
-  //   variant: "email-marketing",
-  // },
 ];
 
 export function WorkSampleComponents() {

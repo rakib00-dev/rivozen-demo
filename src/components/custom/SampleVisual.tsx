@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export type WorkCategory =
   | "All"
@@ -13,7 +13,7 @@ export interface WorkSample {
   id: string;
   title: string;
   category: Exclude<WorkCategory, "All">;
-  image?: string;
+  image?: any;
   variant?: "seo-growth" | "paid-search" | "email-marketing";
 }
 

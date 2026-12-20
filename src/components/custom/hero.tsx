@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import bgOverlayImg from "@/public/bg_gradient.svg";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export function Hero() {
       <div className="absolute left-0 top-0 z-1">
         <Image
           alt="bg-overlay"
-          src={"/bg_gradient.svg"}
+          src={bgOverlayImg}
           width={0}
           height={0}
           className="w-full h-full"
