@@ -13,6 +13,8 @@ import { Work } from "@/components/custom/work";
 
 // images
 import caseStudyImg from "@/public/images/web/juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio.png";
+import { Testimonials } from "@/components/custom/testimonials";
+import CommonCta from "@/components/common/CommonCta";
 
 const projects = [
   {
@@ -312,54 +314,17 @@ export default function WorkPage() {
         </section>
 
         {/* Testimonials */}
-        <section className="px-4 py-20 md:px-6 md:py-28">
-          <div className="mx-auto max-w-6xl">
-            <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <p className="text-sm font-medium tracking-wide text-primary-ink">
-                  Client perspective
-                </p>
-
-                <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">
-                  Good work speaks.
-                  <br />
-                  <span className="font-serif italic">
-                    Great clients do too.
-                  </span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <RevealStagger className="mt-12 grid gap-5 md:grid-cols-3">
-              {testimonials.map((testimonial) => (
-                <RevealItem key={testimonial.name}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-6">
-                    <div className="flex gap-1">
-                      {Array.from({ length: 5 }).map((_, index) => (
-                        <span key={index} className="text-primary-ink">
-                          ★
-                        </span>
-                      ))}
-                    </div>
-
-                    <p className="mt-6 leading-relaxed text-muted-foreground">
-                      “{testimonial.quote}”
-                    </p>
-
-                    <div className="mt-8 border-t border-border pt-5">
-                      <p className="font-medium">{testimonial.name}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {testimonial.role}
-                      </p>
-                    </div>
-                  </div>
-                </RevealItem>
-              ))}
-            </RevealStagger>
-          </div>
-        </section>
+        <Testimonials />
 
         {/* CTA */}
+        <CommonCta
+          bigHeading="Let’s create something "
+          bigHeadingItalic="worth remembering."
+          key={"Let’s create something"}
+          paragraph="Tell us what you’re building, where you’re going, and what you need help with."
+          primaryBtn="Start a Conversation"
+          secondaryBtnState={false}
+        />
         <section className="px-4 pb-20 md:px-6 md:pb-28">
           <Reveal>
             <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center md:px-12 md:py-24">
