@@ -325,32 +325,6 @@ export default function WorkPage() {
           primaryBtn="Start a Conversation"
           secondaryBtnState={false}
         />
-        <section className="px-4 pb-20 md:px-6 md:pb-28">
-          <Reveal>
-            <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center md:px-12 md:py-24">
-              <p className="text-sm font-medium tracking-wide text-primary-ink">
-                Have something in mind?
-              </p>
-
-              <h2 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
-                Let’s create something
-                <span className="font-serif italic"> worth remembering.</span>
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
-                Tell us what you’re building, where you’re going, and what you
-                need help with.
-              </p>
-
-              <Button size="lg" className="mt-8">
-                <Link href="/book-a-call">
-                  Start a conversation
-                  <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-          </Reveal>
-        </section>
       </main>
     </SmoothScroll>
   );
