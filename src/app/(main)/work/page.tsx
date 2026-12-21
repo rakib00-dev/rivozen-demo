@@ -9,6 +9,10 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/custom/reveal";
 import { SmoothScroll } from "@/components/custom/smooth-scroll";
 import CommonHeroSection from "@/components/common/CommonHeroSection";
 import { WorkSampleComponents } from "@/components/custom/WorkPage/WorkSampleComponent";
+import { Work } from "@/components/custom/work";
+
+// images
+import caseStudyImg from "@/public/images/web/juud_healthcare_skinecare_MacBook_Pro_on_Modern_Folding_Chair_Minimalist_Tech_Studio.png";
 
 const projects = [
   {
@@ -133,7 +137,8 @@ export default function WorkPage() {
         </section> */}
 
         {/* Featured Work */}
-        <section id="featured-work" className="px-4 py-20 md:px-6 md:py-28">
+        <Work />
+        {/* <section id="featured-work" className="px-4 py-20 md:px-6 md:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="max-w-2xl">
@@ -192,7 +197,7 @@ export default function WorkPage() {
               ))}
             </RevealStagger>
           </div>
-        </section>
+        </section> */}
 
         {/* Case Study */}
         <section className="px-4 py-20 md:px-6 md:py-28">
@@ -202,7 +207,7 @@ export default function WorkPage() {
                 <div className="grid lg:grid-cols-2">
                   <div className="relative min-h-[420px]">
                     <Image
-                      src="/work_web.png"
+                      src={caseStudyImg}
                       alt="Featured Flowstate project"
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
