@@ -5,7 +5,7 @@ import { Reveal, RevealStagger, RevealItem } from "./reveal";
 const steps = [
   {
     no: "01",
-    title: " Free Strategy Consultation",
+    title: "Free Strategy Consultation",
     desc: "We take time to understand your business, goals, audience, and current digital presence with no obligation to move forward.",
   },
   {
@@ -29,16 +29,20 @@ export function Process() {
   return (
     <section
       id="process"
-      className="bg-foreground px-4 py-20 text-background md:px-6"
+      className="relative overflow-hidden bg-foreground px-4 py-20 text-background md:px-6 md:py-28"
     >
-      <div className="mx-auto max-w-6xl">
+      <div
+        aria-hidden="true"
+        className="bg-subtle-grid-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_50%,#000_40%,transparent_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-sm font-medium uppercase tracking-widest text-primary">
+          <p className="text-sm font-medium tracking-wide text-primary">
             How it works
           </p>
-          <h2 className="mt-3 max-w-2xl text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+          <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-background sm:text-4xl md:text-5xl">
             From brief to delivery,{" "}
-            <span className="font-serif italic text-background/70">
+            <span className="font-serif italic font-normal text-background/75">
               made easy
             </span>
           </h2>
@@ -48,13 +52,20 @@ export function Process() {
           {steps.map((s) => (
             <RevealItem
               key={s.no}
-              className="bg-foreground p-7 transition-colors hover:bg-background/[0.04]"
+              className="group flex flex-col justify-between bg-foreground p-7 transition-colors duration-300 hover:bg-background/[0.045] md:p-8"
             >
-              <span className="text-sm font-medium text-primary">{s.no}</span>
-              <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-background/60">
-                {s.desc}
-              </p>
+              <div>
+                <span className="font-mono text-sm font-medium tabular-nums text-primary">
+                  {s.no}
+                </span>
+                <h3 className="mt-8 text-xl font-semibold tracking-tight text-background">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-background/70">
+                  {s.desc}
+                </p>
+              </div>
+              <div className="mt-8 h-[2px] w-10 rounded-full bg-background/15 transition-all duration-300 group-hover:w-16 group-hover:bg-primary" />
             </RevealItem>
           ))}
         </RevealStagger>

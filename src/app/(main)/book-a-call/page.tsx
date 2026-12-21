@@ -22,7 +22,7 @@ import { SmoothScroll } from "@/components/custom/smooth-scroll";
 import CommonHeroSection from "@/components/common/CommonHeroSection";
 import CommonSection from "@/components/common/CommonSection";
 import CommonCards from "@/components/common/CommonCards";
-import { ClientsReviewsCards } from "../services/business-growth-strategy/page";
+import { ClientsReviewsCards } from "@/components/custom/testimonials";
 import CommonFaqSection from "@/components/common/CommonFaqSection";
 import CommonCta from "@/components/common/CommonCta";
 
@@ -134,7 +134,7 @@ function BookingSection() {
         {/* Section heading */}
         <Reveal className="flex w-full justify-center text-center">
           <div className="mb-10 max-w-2xl">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
+            <p className="text-sm font-medium tracking-wide text-primary-ink">
               PICK A TIME
             </p>
 
@@ -172,7 +172,7 @@ function BookingSection() {
 
                 <div className="relative">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-                    <Video className="h-5 w-5 text-primary" />
+                    <Video className="h-5 w-5 text-primary-ink" />
                   </div>
 
                   <h3 className="mt-6 text-2xl font-semibold tracking-tight">
@@ -309,17 +309,17 @@ export default function BookCall() {
               className="flex flex-wrap gap-3"
             >
               <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm">
-                <Clock3 className="h-4 w-4 text-primary" />
+                <Clock3 className="h-4 w-4 text-primary-ink" />
                 15-minute call
               </div>
 
               <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm">
-                <Video className="h-4 w-4 text-primary" />
+                <Video className="h-4 w-4 text-primary-ink" />
                 Video call
               </div>
 
               <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm">
-                <Check className="h-4 w-4 text-primary" />
+                <Check className="h-4 w-4 text-primary-ink" />
                 No obligation
               </div>
             </motion.div>

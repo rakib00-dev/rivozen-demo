@@ -1,17 +1,15 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-
-import bgOverlayImg from "@/public/bg_gradient.svg";
-import { Reveal } from "../custom/reveal";
+import Image from "next/image";
+import { media } from "@/lib/media";
 import { Button } from "../ui/button";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
-interface CommonHeroSection {
+interface CommonHeroSectionProps {
   smallHeading: string;
   bigHeading: string[];
   bigHeadingItalic: string;
@@ -27,157 +25,89 @@ export default function CommonHeroSection({
   smallHeading = "Get in touch",
   bigHeading = ["Have a", "project"],
   bigHeadingItalic = "in mind?",
-  paragraph = `Tell us a little about what you&apos;re building, what you need, and where you want to go. We&apos;ll take it from there.`,
+  paragraph = "Tell us a little about what you're building, what you need, and where you want to go. We'll take it from there.",
   primaryBtn = "Start a conversation",
   primaryBtnLink = "/contact",
   secondaryBtn = "Book A Call",
   secondaryBtnLink = "/book-a-call",
   Children,
-}: CommonHeroSection) {
+}: CommonHeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-4 pt-25 pb-20 md:px-6 md:pb-28"
+      className="relative overflow-hidden px-4 pb-16 pt-32 sm:pt-36 md:px-6 md:pb-24 md:pt-40"
     >
       {/* Background */}
-      <div className="pointer-events-none absolute left-0 top-0 h-full w-full">
-        <Image
-          alt=""
-          src={bgOverlayImg}
-          width={0}
-          loading="eager"
-          height={0}
-          className="h-full w-full object-cover"
-          priority
-        />
-
-        <span className="absolute left-0 top-0 h-full w-svw bg-linear-to-b from-primary/10 to-primary/5" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <Image alt="" src={media.bgGradient} fill priority className="object-cover object-top opacity-75" />
+        <div className="bg-subtle-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_50%,transparent_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      {/* main contents */}
-      <Reveal delay={1.7}>
-        <div className="relative mx-auto max-w-6xl border p-5 md:px-10 md:py-10 rounded-2xl bg-white">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-1.5 text-[10px] text-muted-foreground md:text-sm"
-          >
-            <span className="relative grid place-items-center h-3 w-3">
-              <span className="absolute h-1.5 w-1.5 rounded-full bg-primary z-5"></span>
-              <span className="absolute h-3.5 w-3.5 rounded-full bg-primary z-2 greenBallAnimation"></span>
-            </span>
-            {smallHeading}
-          </motion.div>
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease }}
+          className="text-sm font-medium tracking-wide text-primary-ink"
+        >
+          {smallHeading}
+        </motion.p>
 
-          <h1 className="mt-6 max-w-4xl text-balance text-2xl font-semibold leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
-            {bigHeading.map((word, i) => (
-              <motion.span
-                key={word}
-                initial={{
-                  opacity: 0,
-                  y: 24,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.7,
-                  ease,
-                  delay: 0.08 * i,
-                }}
-                className="mr-3 inline-block"
-              >
-                {word}
-              </motion.span>
-            ))}
-
+        <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2.25rem,4.8vw,3.9rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
+          {bigHeading.map((word, i) => (
             <motion.span
-              initial={{
-                opacity: 0,
-                y: 24,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.7,
-                ease,
-                delay: 0.24,
-              }}
-              className="inline-block font-serif italic text-primary"
-            >
-              {bigHeadingItalic}
-            </motion.span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.6,
-              ease,
-              delay: 0.32,
-            }}
-            className="mt-6 max-w-xl text-pretty text-xs md:text-lg leading-relaxed text-muted-foreground"
-          >
-            {paragraph}
-          </motion.p>
-
-          {Children && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              key={`${word}-${i}`}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                ease,
-                delay: 0.4,
-              }}
-              className="mt-8 flex flex-col gap-3 sm:flex-row"
+              transition={{ duration: 0.55, ease, delay: 0.06 + i * 0.06 }}
+              className="mr-3 inline-block"
             >
-              {Children}
-            </motion.div>
-          )}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+              {word}
+            </motion.span>
+          ))}{" "}
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.6,
               ease,
-              delay: 0.4,
+              delay: 0.08 + bigHeading.length * 0.06,
             }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="inline-block font-serif text-[1.08em] italic font-normal text-primary-ink"
           >
-            <Button
-              href={primaryBtnLink}
-              type="button"
-              size="lg"
-              variant={"btn"}
-              onClick={() => {}}
-              className={"w-full"}
-            >
-              {primaryBtn}
-              <ArrowUpRight className="ml-1 h-4 w-4" />
-            </Button>
+            {bigHeadingItalic}
+          </motion.span>
+        </h1>
 
-            {secondaryBtn && (
-              <Button
-                href={secondaryBtnLink}
-                type="button"
-                // size="lg"
-                variant="btn_outline"
-                // asChild={false}
-                className={"w-full"}
-              >
-                {secondaryBtn}
-                {/* <ArrowUpRight className="ml-1 h-4 w-4" /> */}
-              </Button>
-            )}
-          </motion.div>
-        </div>
-      </Reveal>
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease, delay: 0.24 }}
+          className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
+        >
+          {paragraph}
+        </motion.p>
+
+        {Children && <div className="mt-6">{Children}</div>}
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease, delay: 0.32 }}
+          className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <Button href={primaryBtnLink} variant="btn" size="lg">
+            {primaryBtn}
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Button>
+          {secondaryBtn && secondaryBtnLink && (
+            <Button href={secondaryBtnLink} variant="outline" size="lg">
+              {secondaryBtn}
+            </Button>
+          )}
+        </motion.div>
+      </div>
     </section>
   );
 }

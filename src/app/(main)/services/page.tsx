@@ -228,7 +228,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="max-w-2xl">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Core services
                 </p>
 
@@ -283,7 +283,7 @@ export default function ServicesPage() {
                             key={feature}
                             className="flex items-center gap-2 text-sm"
                           >
-                            <span className="flex size-5 items-center justify-center rounded-full bg-primary/10 text-primary">
+                            <span className="flex size-5 items-center justify-center rounded-full bg-primary/25 text-primary-ink">
                               <ArrowRight className="size-3" />
                             </span>
                             {feature}
@@ -304,7 +304,7 @@ export default function ServicesPage() {
             <Reveal>
               <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
-                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                  <p className="text-sm font-medium tracking-wide text-primary-ink">
                     What can we help with?
                   </p>
 
@@ -328,7 +328,7 @@ export default function ServicesPage() {
                       className="rounded-2xl border border-border bg-card p-6"
                     >
                       <div className="flex gap-5">
-                        <span className="text-sm text-primary">
+                        <span className="text-sm text-primary-ink">
                           0{index + 1}
                         </span>
 
@@ -355,7 +355,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Our process
                 </p>
 
@@ -376,7 +376,7 @@ export default function ServicesPage() {
               {process.map((step) => (
                 <RevealItem key={step.number}>
                   <div className="border-l border-border p-6 first:border-l-0">
-                    <span className="text-sm font-medium text-primary">
+                    <span className="text-sm font-medium text-primary-ink">
                       {step.number}
                     </span>
 
@@ -400,7 +400,7 @@ export default function ServicesPage() {
                 <div className="grid lg:grid-cols-2">
                   <div className="relative min-h-105">
                     <Image
-                      src="/work-brand.png"
+                      src="/work_brand.png"
                       alt="Rivozen brand identity work"
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
@@ -409,7 +409,7 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="p-8 md:p-12 lg:p-16">
-                    <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                    <p className="text-sm font-medium tracking-wide text-primary-ink">
                       Why Rivozen
                     </p>
 
@@ -432,7 +432,7 @@ export default function ServicesPage() {
                     <div className="mt-8 grid gap-4 sm:grid-cols-2">
                       {expectations.map((item) => (
                         <div key={item} className="flex items-center gap-3">
-                          <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <span className="flex size-6 items-center justify-center rounded-full bg-primary/25 text-primary-ink">
                             <Check className="size-3.5" />
                           </span>
 
@@ -452,7 +452,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Ways to work together
                 </p>
 
@@ -466,7 +466,7 @@ export default function ServicesPage() {
             <RevealStagger className="mt-12 grid gap-5 md:grid-cols-2">
               <RevealItem>
                 <div className="h-full rounded-2xl border border-border bg-card p-8">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/25 text-primary-ink">
                     <Blocks className="size-5" />
                   </div>
 
@@ -483,7 +483,7 @@ export default function ServicesPage() {
 
                   <Link
                     href="/pricing"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-ink"
                   >
                     Explore pricing
                     <ArrowRight className="size-4" />
@@ -493,7 +493,7 @@ export default function ServicesPage() {
 
               <RevealItem>
                 <div className="h-full rounded-2xl border border-border bg-card p-8">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/25 text-primary-ink">
                     <Video className="size-5" />
                   </div>
 
@@ -509,7 +509,7 @@ export default function ServicesPage() {
 
                   <Link
                     href="/book-a-call"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-ink"
                   >
                     Discuss a project
                     <ArrowRight className="size-4" />
@@ -526,7 +526,7 @@ export default function ServicesPage() {
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
-                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                  <p className="text-sm font-medium tracking-wide text-primary-ink">
                     Selected work
                   </p>
 
@@ -550,7 +550,7 @@ export default function ServicesPage() {
                 <Link href="/work" className="group block">
                   <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
                     <Image
-                      src="/work-brand.png"
+                      src="/work_brand.png"
                       alt="Northwind brand identity"
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
@@ -575,7 +575,7 @@ export default function ServicesPage() {
                 <Link href="/work" className="group block">
                   <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
                     <Image
-                      src="/work-web.png"
+                      src="/work_web.png"
                       alt="Flowstate web design"
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
@@ -604,7 +604,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-4xl">
             <Reveal>
               <div className="text-center">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   FAQ
                 </p>
 
@@ -644,7 +644,7 @@ export default function ServicesPage() {
         <section className="px-4 py-20 md:px-6 md:py-28">
           <Reveal>
             <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center md:px-12 md:py-24">
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="text-sm font-medium tracking-wide text-primary-ink">
                 Let's work together
               </p>
 

@@ -1,5 +1,7 @@
-import Image from "next/image";
-import React, { useState } from "react";
+"use client";
+
+import { useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 
 export type WorkCategory =
   | "All"
@@ -13,16 +15,22 @@ export interface WorkSample {
   id: string;
   title: string;
   category: Exclude<WorkCategory, "All">;
-  image?: any;
+  image?: StaticImageData | string;
   variant?: "seo-growth" | "paid-search" | "email-marketing";
 }
 
-export function SampleVisual({ item }: { item: WorkSample }) {
+export function SampleVisual({
+  item,
+  contain = false,
+}: {
+  item: WorkSample;
+  contain?: boolean;
+}) {
   const [imgError, setImgError] = useState(false);
 
   if (item.image && !imgError) {
     return (
-      <div className="relative h-64 w-full overflow-hidden">
+      <div className="relative h-full w-full overflow-hidden">
         <Image
           src={item.image}
           alt={`${item.title} — ${item.category}`}
@@ -30,7 +38,11 @@ export function SampleVisual({ item }: { item: WorkSample }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          className={
+            contain
+              ? "bg-secondary/40 object-contain"
+              : "object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          }
         />
       </div>
     );
@@ -50,7 +62,6 @@ export function SampleVisual({ item }: { item: WorkSample }) {
             412 Top-3 Keywords
           </span>
         </div>
-
         <svg
           viewBox="0 0 320 110"
           className="my-2 h-28 w-full"
@@ -75,7 +86,6 @@ export function SampleVisual({ item }: { item: WorkSample }) {
             strokeLinecap="round"
           />
         </svg>
-
         <div className="flex items-center justify-between border-t border-slate-800 pt-2.5 text-[11px] text-slate-400">
           <span>Technical SEO · Schema · Content</span>
           <span className="font-mono tabular-nums text-white">99/100 CWV</span>
@@ -88,19 +98,22 @@ export function SampleVisual({ item }: { item: WorkSample }) {
     return (
       <div className="flex h-full w-full flex-col justify-between bg-[#eef2f7] p-5 text-slate-900 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold">Folio Treasury Ads</span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-primary">
-            -42% CAC
+          <span className="text-[11px] font-medium text-slate-500">
+            Paid Search Funnel
+          </span>
+          <span className="font-mono text-xs font-semibold tabular-nums text-slate-900">
+            4.8× ROAS
           </span>
         </div>
-
-        <div className="my-3 grid flex-1 grid-cols-12 gap-2.5">
-          <div className="col-span-7 flex flex-col justify-between rounded-lg bg-[#0f172a] p-3.5 text-white">
-            <span className="text-[10px] text-slate-400">LinkedIn ABM</span>
-            <p className="font-serif text-sm leading-snug">
-              Idle operating cash should earn 4.9% automatically.
+        <div className="grid grid-cols-12 gap-2.5 py-2">
+          <div className="col-span-7 flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-3">
+            <span className="text-[10px] font-medium text-slate-500">
+              Sponsored · Landing Page
+            </span>
+            <p className="mt-1 text-xs font-semibold leading-snug text-slate-900">
+              Enterprise Treasury Automation
             </p>
-            <span className="w-fit rounded bg-primary px-2 py-0.5 text-[10px] font-medium">
+            <span className="mt-2 w-fit rounded bg-primary px-2 py-0.5 text-[10px] font-medium text-primary-foreground">
               Compare Yield
             </span>
           </div>
@@ -110,17 +123,14 @@ export function SampleVisual({ item }: { item: WorkSample }) {
               <div className="h-14 flex-1 rounded-t bg-slate-200" />
               <div className="h-8 flex-1 rounded-t bg-primary" />
             </div>
-            <span className="font-mono text-[10px] font-medium tabular-nums">
+            <span className="mt-1 font-mono text-[10px] font-medium tabular-nums">
               $2.1M Pipeline
             </span>
           </div>
         </div>
-
         <div className="flex items-center justify-between text-[11px] text-slate-500">
           <span>Google Search · LinkedIn</span>
-          <span className="font-mono tabular-nums text-slate-800">
-            9.4% CVR
-          </span>
+          <span className="font-mono tabular-nums text-slate-800">9.4% CVR</span>
         </div>
       </div>
     );
@@ -161,9 +171,7 @@ export function SampleVisual({ item }: { item: WorkSample }) {
               <span className="text-[9px] opacity-70">{panel.step}</span>
               <div className="space-y-1.5">
                 <div className="h-10 rounded bg-current/10" />
-                <p className="font-serif text-xs leading-tight">
-                  {panel.title}
-                </p>
+                <p className="font-serif text-xs leading-tight">{panel.title}</p>
               </div>
               <span className="font-mono text-[9px] tabular-nums opacity-80">
                 {panel.stat}

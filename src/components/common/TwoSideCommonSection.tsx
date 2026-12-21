@@ -1,11 +1,11 @@
 "use client";
 
-import { Reveal, RevealStagger } from "../custom/reveal";
-import { motion } from "framer-motion";
-import { ease } from "../custom/hero";
+import React from "react";
+import { Reveal } from "../custom/reveal";
 import Image from "next/image";
+import { media } from "@/lib/media";
 
-interface TwoSideCommonSection {
+interface TwoSideCommonSectionProps {
   smallHeading?: string;
   bigHeading?: string;
   bigHeadingItalic?: string;
@@ -22,106 +22,48 @@ export default function TwoSideCommonSection({
   smallHeading = "Your Digital Storefront",
   bigHeading = "Make your first impression count, on every",
   bigHeadingItalic = "every screen",
-  paragraph = `Tell us a little about what you&apos;re building, what you need, and where you want to go. We&apos;ll take it from there. about what you&apos;re building, what you need, and where you want to go.`,
-  primaryBtn = "Start a conversation",
-  primaryBtnLink = "/contact",
-  secondaryBtn = "Book A Call",
-  secondaryBtnLink = "/book-a-call",
+  paragraph = "Tell us a little about what you're building, what you need, and where you want to go.",
   Children,
   ChildrenLeft,
-}: TwoSideCommonSection) {
+}: TwoSideCommonSectionProps) {
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden px-4 pt-32 pb-20 md:px-6 md:pt-40"
-    >
-      {/* Background */}
+    <section className="px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">
-        {/* main contents */}
-        <Reveal
-          delay={0.5}
-          className="flex justify-center items-center max-md:flex-col max-md:gap-5"
-        >
-          <div className="relative mx-auto max-w-6xl">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="text-sm font-medium uppercase tracking-[0.18em] text-primary"
-            >
-              {smallHeading}
-            </motion.div>
-
-            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight md:text-5xl ">
-              <motion.span className="mr-3 inline-block">
-                {bigHeading}
-              </motion.span>
-
-              <motion.span
-                initial={{
-                  opacity: 0,
-                  y: 24,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.7,
-                  ease,
-                  delay: 0.24,
-                }}
-                className="inline-block font-serif italic"
-              >
-                {bigHeadingItalic}
-              </motion.span>
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                ease,
-                delay: 0.32,
-              }}
-              className="mt-5 max-w-md leading-relaxed text-muted-foreground"
-            >
-              {paragraph}
-            </motion.p>
-
-            {ChildrenLeft && (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  ease,
-                  delay: 0.4,
-                }}
-                className="mt-8 flex flex-col gap-3 sm:flex-row"
-              >
-                {ChildrenLeft}
-              </motion.div>
-            )}
-          </div>
-          {Children ? (
-            <RevealStagger className="grid gap-3 sm:grid-cols-2">
-              {Children}
-            </RevealStagger>
-          ) : (
-            <div className="relative mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-xl md:max-w-[450px]">
-              <Image
-                src="/work-brand.png"
-                alt="Showcase of our work and services"
-                fill
-                sizes="(max-width: 768px) 280px, 350px"
-                className="object-cover"
-              />
+        <Reveal>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              {ChildrenLeft ?? (
+                <>
+                  <p className="text-sm font-medium tracking-wide text-primary-ink">
+                    {smallHeading}
+                  </p>
+                  <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+                    {bigHeading}{" "}
+                    <span className="font-serif italic font-normal text-primary-ink">
+                      {bigHeadingItalic}
+                    </span>
+                  </h2>
+                  <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+                    {paragraph}
+                  </p>
+                </>
+              )}
             </div>
-          )}
+            <div>
+              {Children ?? (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_50px_-28px_rgba(14,17,22,0.2)]">
+                  <Image
+                    src={media.workBrand}
+                    alt="RivoZen work showcase"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
         </Reveal>
-      </div>{" "}
+      </div>
     </section>
   );
 }

@@ -1,92 +1,92 @@
 "use client";
 
-import Image from "next/image";
-import bgOverlayImg from "@/public/bg_gradient.svg";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "./reveal";
+import { media } from "@/lib/media";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: showcaseRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], [-18, 22]);
+  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.04, 1.0, 1.03]);
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-4 pt-32 pb-16 md:px-6 md:pt-30"
+      className="relative overflow-hidden px-4 pb-16 pt-28 sm:pt-32 md:px-6 md:pb-24 md:pt-36"
     >
-      <div className="absolute left-0 top-0 z-1">
-        <Image
-          alt="bg-overlay"
-          src={bgOverlayImg}
-          width={0}
-          height={0}
-          className="w-full h-full"
-          loading="eager"
-        />
-        <span className="bg-linear-to-b from-primary/10 to-primary/.5 h-full w-svw absolute top-0"></span>
+      {/* Ambient subtle gradient & architectural grid */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <Image src={media.bgGradient} alt="" fill priority className="object-cover object-top opacity-80" />
+        <div className="bg-subtle-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,#000_55%,transparent_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
       </div>
-      <div className="mx-auto max-w-6xl relative z-2">
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        {/* Rating line */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-1.5 text-xs md:text-sm text-muted-foreground"
+          transition={{ duration: 0.5, ease }}
+          className="inline-flex items-center gap-2.5 text-xs font-medium text-muted-foreground sm:text-sm"
         >
-          <span className="flex">
+          <span className="flex items-center gap-0.5" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
+              <Star
+                key={i}
+                className="h-3.5 w-3.5 fill-primary-ink text-primary-ink"
+              />
             ))}
           </span>
-          {/*  */}
-          Rated 4.9/5 by 2,000+ teams
+          <span>Rated 4.9/5 by 2,000+ teams</span>
         </motion.div>
 
-        <h2 className="mt-6 max-w-4xl text-balance opacity-90 text-2xl font-light leading-[1.2] tracking-tight md:text-4xl lg:text-2xl">
+        {/* Subheadline */}
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease, delay: 0.08 }}
+          className="mt-5 max-w-4xl text-balance text-xl font-light leading-[1.25] tracking-tight text-foreground/85 sm:text-2xl md:text-3xl"
+        >
           Growth Solutions Without{" "}
-          <motion.span
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.24 }}
-            className="inline-block font-serif italic text-primary"
-          >
-            {/* the busywork. */}
+          <span className="inline-block font-serif text-[1.16em] italic font-normal text-primary-ink">
             the headaches.
-          </motion.span>
-        </h2>
+          </span>
+        </motion.h2>
 
-        <h1 className="mt-2 max-w-4xl text-balance text-2xl font-semibold leading-[1.2] tracking-tight md:text-4xl lg:text-5xl">
+        {/* Primary Hero Headline */}
+        <h1 className="mt-2.5 max-w-4xl text-balance text-[clamp(2.25rem,5vw,4.1rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground">
           {[
             "Digital Service Agency",
             "for Ecommerce Brands",
             "& Local Businesses",
-          ].map((word, i) => (
+          ].map((line, i) => (
             <motion.span
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
+              key={line}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 4.7, ease, delay: 0.68 * i }}
+              transition={{ duration: 0.65, ease, delay: 0.14 + i * 0.09 }}
               className="mr-3 inline-block"
             >
-              {word}
+              {line}
             </motion.span>
           ))}
-          {/* <motion.span
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.24 }}
-            className="inline-block font-serif italic text-primary"
-          >
-            {/* the busywork. */}
-          {/* the headaches. */}
-          {/* </motion.span> **/}
         </h1>
 
+        {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.32 }}
-          className="relative z-50 mt-3 max-w-2xl text-pretty md:text-lg leading-relaxed text-muted-foreground"
+          transition={{ duration: 0.55, ease, delay: 0.36 }}
+          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
         >
           Build a stronger online presence, reach the right customers, and turn
           your digital efforts into real, measurable growth. At Rivozen, we
@@ -94,49 +94,49 @@ export function Hero() {
           businesses grow with confidence.
         </motion.p>
 
+        {/* Actions */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.4 }}
-          className="mt-8 flex flex-col gap-3 sm:flex-row"
+          transition={{ duration: 0.55, ease, delay: 0.44 }}
+          className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
           <Link
             href="/book-a-call"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-7 py-3.5 text-base font-medium text-secondary-foreground transition-transform hover:-translate-y-0.5"
+            className="group inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-primary px-7 text-base font-medium whitespace-nowrap text-primary-foreground shadow-[0_10px_28px_-10px_rgba(110,200,20,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0"
           >
             Get a Free Consultation
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <Link
             href="#work"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-base font-medium transition-colors hover:bg-secondary"
+            className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-card px-7 text-base font-medium whitespace-nowrap text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-secondary/60"
           >
             See our work
           </Link>
         </motion.div>
       </div>
 
-      <Reveal>
+      {/* Hero Visual Showcase with smooth scroll parallax */}
+      <div ref={showcaseRef} className="relative z-10 mx-auto mt-14 max-w-6xl md:mt-16">
         <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.98 }}
+          initial={{ opacity: 0, y: 32, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, ease, delay: 0.45 }}
-          className="mx-auto mt-16 max-w-6xl"
+          transition={{ duration: 0.8, ease, delay: 0.48 }}
+          className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-card shadow-[0_32px_70px_-30px_rgba(14,17,22,0.2)] sm:aspect-[16/8.2] sm:rounded-3xl"
         >
-          <div className="relative aspect-16/8 overflow-hidden rounded-3xl border border-border bg-card">
+          <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0">
             <Image
-              src="https://cdn.prod.website-files.com/69b15b68fb5a0ea0e6ef48b2/69f034d0beee479e7ee2414e_Frame%202147223617-p-800.png"
+              src={media.heroShowcase}
               alt="A collage of design work including app UI, branding and illustration"
               fill
               priority
               className="object-cover"
             />
-          </div>
-          {/* <video height="280" allow="autoplay" className="rounded-lg shadow-2xl bg-center w-full h-full" controls autoplay loop style="opacity: 1; transform: none;">
-          <source src="./assets/videos/saurov.mp4" type="video/mp4"/>
-        </video> */}
+          </motion.div>
+          <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 sm:rounded-3xl" />
         </motion.div>
-      </Reveal>
+      </div>
     </section>
   );
 }

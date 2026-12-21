@@ -137,7 +137,7 @@ export default function WorkPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="max-w-2xl">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Featured work
                 </p>
 
@@ -202,7 +202,7 @@ export default function WorkPage() {
                 <div className="grid lg:grid-cols-2">
                   <div className="relative min-h-[420px]">
                     <Image
-                      src="/work-web.png"
+                      src="/work_web.png"
                       alt="Featured Flowstate project"
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
@@ -211,7 +211,7 @@ export default function WorkPage() {
                   </div>
 
                   <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
-                    <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                    <p className="text-sm font-medium tracking-wide text-primary-ink">
                       Case study
                     </p>
 
@@ -261,7 +261,7 @@ export default function WorkPage() {
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
-                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                  <p className="text-sm font-medium tracking-wide text-primary-ink">
                     More work
                   </p>
 
@@ -311,7 +311,7 @@ export default function WorkPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Client perspective
                 </p>
 
@@ -331,7 +331,7 @@ export default function WorkPage() {
                   <div className="h-full rounded-2xl border border-border bg-card p-6">
                     <div className="flex gap-1">
                       {Array.from({ length: 5 }).map((_, index) => (
-                        <span key={index} className="text-primary">
+                        <span key={index} className="text-primary-ink">
                           ★
                         </span>
                       ))}
@@ -358,7 +358,7 @@ export default function WorkPage() {
         <section className="px-4 pb-20 md:px-6 md:pb-28">
           <Reveal>
             <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center md:px-12 md:py-24">
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="text-sm font-medium tracking-wide text-primary-ink">
                 Have something in mind?
               </p>
 

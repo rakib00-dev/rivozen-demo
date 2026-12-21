@@ -1,3 +1,5 @@
+"use client";
+
 import PageWebsiteHero from "@/components/custom/services/website/PageWebsiteHero";
 import CommonSection from "@/components/common/CommonSection";
 import TwoSideCommonSection from "@/components/common/TwoSideCommonSection";
@@ -50,15 +52,16 @@ export default function SEO() {
         bigHeadingItalic="Chase Rankings"
         paragraph="SEO services are the work that helps your website show up when customers search on Google, Bing, and now AI tools like ChatGPT and Perplexity. RivoZen covers the technical fixes, content, local presence, and AI-search optimization that bring in qualified traffic, leads, and sales, not just higher positions."
         HeadingAlign="center"
+        contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
         content={<Cards />}
       />
 
       {/* Selected Work */}
       <section className="px-4 py-20 md:px-6 md:py-28 ">
-        <div className="mx-auto max-w-6xl bg-white p-15 rounded-2xl">
+        <div className="mx-auto max-w-6xl rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-10 md:p-14">
           <Reveal className="grid w-full">
             <div className="grid place-items-center text-center">
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="text-sm font-medium tracking-wide text-primary-ink">
                 {`Results that speaks`}
               </p>
 
@@ -74,7 +77,7 @@ export default function SEO() {
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+                <p className="text-sm font-medium tracking-wide text-primary-ink">
                   Selected work
                 </p>
 
@@ -95,7 +98,7 @@ export default function SEO() {
               <Link href="/work" className="group block">
                 <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
                   <Image
-                    src="/work-brand.png"
+                    src="/work_brand.png"
                     alt="Northwind brand identity"
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -120,7 +123,7 @@ export default function SEO() {
               <Link href="/work" className="group block">
                 <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
                   <Image
-                    src="/work-web.png"
+                    src="/work_web.png"
                     alt="Flowstate web design"
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -160,6 +163,7 @@ export default function SEO() {
         bigHeadingItalic="RivoZen SEO 👇"
         paragraph="Ecommerce brands and local businesses work with RivoZen to rank higher, earn more organic traffic, and turn searches into customers. Here is what the experience looks like."
         HeadingAlign="center"
+        contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
         content={<ClientsReviewsCards />}
       />
 
@@ -280,7 +284,7 @@ const ClientsReviewsCards = () => {
       {testimonials.map((testimonial, i) => (
         <RevealItem key={testimonial.name}>
           <div
-            className={`h-full rounded-2xl border border-border bg-[${allColorsArray[i].bgColor}] p-6`}
+            style={{ backgroundColor: allColorsArray[i % allColorsArray.length]?.hex }} className="flex h-full flex-col justify-between rounded-2xl border border-black/6 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-26px_rgba(14,17,22,0.16)] md:p-7"
           >
             <div className="flex gap-1">
               {Array.from({ length: 5 }).map((_, index) => (
@@ -354,7 +358,7 @@ const Cards = () => {
         return (
           <RevealItem
             key={item.title}
-            className="rounded-2xl border border-border bg-card p-6"
+            className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_18px_40px_-26px_rgba(14,17,22,0.18)] md:p-7"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
               <Image
@@ -362,7 +366,7 @@ const Cards = () => {
                 alt="Cards Icons"
                 height={40}
                 width={40}
-                className="h-10 w-10 text-primary"
+                className="h-10 w-10 text-primary-ink"
               />
             </div>
 

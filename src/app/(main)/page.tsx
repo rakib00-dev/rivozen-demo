@@ -1,81 +1,74 @@
 "use client";
 
-import { CtaFooter } from "@/components/custom/cta-footer";
-import { FaqSection } from "@/components/custom/Faq";
+import { ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/custom/hero";
 import { Marquee } from "@/components/custom/marquee";
-import { Navbar } from "@/components/custom/navbar";
-import { Pricing } from "@/components/custom/pricing";
-import { Process } from "@/components/custom/process";
-import { Reveal } from "@/components/custom/reveal";
-import { Services } from "@/components/custom/services";
-import { SmoothScroll } from "@/components/custom/smooth-scroll";
 import { Stats } from "@/components/custom/stats";
-import { Testimonials } from "@/components/custom/testimonials";
+import { Services } from "@/components/custom/services";
 import { Work } from "@/components/custom/work";
-import { ArrowUpRight } from "lucide-react";
+import { Process } from "@/components/custom/process";
+import { Testimonials } from "@/components/custom/testimonials";
+import { Pricing } from "@/components/custom/pricing";
+import { FaqSection } from "@/components/custom/Faq";
+import { Reveal } from "@/components/custom/reveal";
 import Link from "next/link";
-import { motion } from "framer-motion";
-
-export default function Page() {
-  return (
-    <SmoothScroll>
-      <motion.main
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1 }} // Delay matches loader lifetime
-      >
-        {/* <main> */}
-        {/* <Navbar /> */}
-        <Hero />
-        <Marquee />
-        <Stats />
-        <Services />
-        <Work />
-        <Process />
-        <Testimonials />
-        <Pricing />
-        <FaqSection />
-        <InLineCta />
-        {/* <CtaFooter /> */}
-        {/* </main> */}
-      </motion.main>
-    </SmoothScroll>
-  );
-}
 
 function InLineCta() {
   return (
-    <footer id="contact" className={`px-4 pb-8 md:px-6 `}>
-      <Reveal className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary px-6 py-16 text-center text-secondary-foreground md:py-24">
-        <h2 className="mx-auto max-w-3xl text-balance text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-          Your Growth Team{" "}
-          <span className="font-serif italic">One Call Away.</span>
-        </h2>
-        <p className="mx-auto mt-5 max-w-md text-pretty leading-relaxed text-secondary-foreground/80">
-          Get a free strategy consultation and discover how Rivozen&apos;s
-          digital solutions can help your business grow - with no long-term
-          contracts required.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            href="/book-a-call"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-secondary-foreground px-7 py-3 text-base font-medium text-secondary transition-transform hover:-translate-y-0.5"
-          >
-            Get a Free Consultation
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-
-          <Link
-            href="/why-us"
-            className="group inline-flex items-center justify-center rounded-lg border border-primary-foreground/30 px-7 py-3 text-base font-medium transition-colors bg-primary-foreground"
-          >
-            <span className="transition-transform group-hover:-translate-y-0.5">
-              Why Us
-            </span>
-          </Link>
+    <section id="contact" className="px-4 pb-16 pt-6 md:px-6 md:pb-24">
+      <Reveal>
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary/40 bg-primary px-6 py-16 text-center text-primary-foreground shadow-[0_30px_70px_-34px_rgba(100,190,15,0.65)] md:px-12 md:py-24">
+          <div
+            aria-hidden="true"
+            className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_25%,transparent_100%)]"
+          />
+          <div className="relative z-10">
+            <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl md:text-6xl">
+              Your Growth Team{" "}
+              <span className="font-serif italic font-normal">
+                One Call Away.
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+              Get a free strategy consultation and discover how Rivozen&apos;s
+              digital solutions can help your business grow - with no long-term
+              contracts required.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/book-a-call"
+                className="group inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-foreground px-7 text-base font-medium whitespace-nowrap text-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-foreground/90"
+              >
+                Get a Free Consultation
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <Link
+                href="/why-us"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-foreground/15 bg-white/85 px-7 text-base font-medium whitespace-nowrap text-foreground backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+              >
+                Why Us
+              </Link>
+            </div>
+          </div>
         </div>
       </Reveal>
-    </footer>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <Marquee />
+      <Stats />
+      <Services />
+      <Work />
+      <Process />
+      <Testimonials />
+      <Pricing />
+      <FaqSection />
+      <InLineCta />
+    </main>
   );
 }

@@ -1,40 +1,37 @@
 "use client";
 
-import workBrandImg from "@/public/work_brand.png";
-import workWebImg from "@/public/work_web.png";
-import workSocialImg from "@/public/work_social.png";
-import workIllustrationImg from "@/public/work_illustration.png";
-
-import Image from "next/image";
 import { Reveal, RevealStagger, RevealItem } from "./reveal";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { media } from "@/lib/media";
 
 const projects = [
   {
     title: "Northwind",
     category: "Brand Identity",
-    image: workBrandImg,
+    image: media.workBrand,
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
   {
     title: "Flowstate",
     category: "Web & Product",
-    image: workWebImg,
+    image: media.workWeb,
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Bloom Co.",
     category: "Social Media",
-    image: workSocialImg,
+    image: media.workSocial,
     span: "lg:col-span-5",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Wander",
     category: "Illustration",
-    image: workIllustrationImg,
+    image: media.workIllustration,
     span: "lg:col-span-7",
     sizes: "(min-width: 1024px) 58vw, 100vw",
   },
@@ -42,63 +39,61 @@ const projects = [
 
 export function Work() {
   return (
-    <section id="work" className="px-4 py-20 md:px-6">
+    <section id="work" className="px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
+            <p className="text-sm font-medium tracking-wide text-primary-ink">
               Selected work
             </p>
-
-            <h2 className="mt-3 max-w-2xl text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+            <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Work we&apos;re{" "}
-              <span className="font-serif italic">proud of</span>
+              <span className="font-serif italic font-normal text-primary-ink">
+                proud of
+              </span>
             </h2>
-            <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
               A look at the websites, SEO projects, creative work, marketing
               campaigns, and digital solutions we&apos;ve created at Rivozen -
               each one built around a business&apos;s specific goals and
               challenges.
             </p>
           </div>
-
-          <a
-            href="#pricing"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium"
+          <Link
+            href="/work"
+            className="group inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-medium whitespace-nowrap text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25"
           >
             View all projects
-            <ArrowUpRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+            <ArrowUpRight className="h-4 w-4 text-primary-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </Reveal>
 
-        <RevealStagger className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <RevealStagger className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {projects.map((p) => (
             <RevealItem key={p.title} className={p.span}>
-              <a href="#" className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card">
+              <Link href="/work" className="group block h-full">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 group-hover:border-foreground/20 group-hover:shadow-[0_24px_50px_-28px_rgba(14,17,22,0.22)]">
                   <Image
                     src={p.image}
                     alt={`${p.title}-${p.category}`}
                     fill
                     sizes={p.sizes}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
-
-                <div className="mt-4 flex items-center justify-between">
+                <div className="mt-4 flex items-center justify-between gap-4 px-1">
                   <div>
-                    <h3 className="text-lg font-medium">{p.title}</h3>
-
-                    <p className="text-sm text-muted-foreground">
-                      {p.category}
-                    </p>
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">{p.category}</p>
                   </div>
-
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <ArrowUpRight className="h-4 w-4" />
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all duration-200 group-hover:border-primary/60 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
-              </a>
+              </Link>
             </RevealItem>
           ))}
         </RevealStagger>

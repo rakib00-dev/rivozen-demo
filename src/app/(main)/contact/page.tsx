@@ -153,7 +153,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="relative">
-                      <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
+                      <p className="text-sm font-medium tracking-wide text-primary-ink">
                         Let&apos;s talk
                       </p>
 
@@ -171,7 +171,7 @@ export default function ContactPage() {
                       <div className="mt-10 space-y-7">
                         <div className="flex gap-4">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-                            <Mail className="h-4 w-4 text-primary" />
+                            <Mail className="h-4 w-4 text-primary-ink" />
                           </div>
 
                           <div>
@@ -188,7 +188,7 @@ export default function ContactPage() {
 
                         <div className="flex gap-4">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-                            <Clock3 className="h-4 w-4 text-primary" />
+                            <Clock3 className="h-4 w-4 text-primary-ink" />
                           </div>
 
                           <div>
@@ -202,7 +202,7 @@ export default function ContactPage() {
 
                         <div className="flex gap-4">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-                            <MapPin className="h-4 w-4 text-primary" />
+                            <MapPin className="h-4 w-4 text-primary-ink" />
                           </div>
 
                           <div>
@@ -242,7 +242,7 @@ export default function ContactPage() {
                   {/* Form */}
                   <div className="p-6 md:p-8 lg:p-10">
                     <div className="mb-8">
-                      <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
+                      <p className="text-sm font-medium tracking-wide text-primary-ink">
                         Start a project
                       </p>
 
@@ -426,7 +426,8 @@ export default function ContactPage() {
           bigHeadingItalic="Right Next Step"
           paragraph="No complicated process. Just a clear conversation about your business, your goals, and how RivoZen can help."
           HeadingAlign="left"
-          content={<Cards />}
+          contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
+        content={<Cards />}
         />
 
         {/* ================================================================ */}
@@ -538,7 +539,7 @@ const Cards = () => {
         return (
           <RevealItem
             key={item.number}
-            className={`group rounded-2xl border border-border bg-[${allColorsArray.reverse()[i]?.bgColor}] p-6 transition-colors hover:bg-muted/40 md:p-7`}
+            style={{ backgroundColor: [...allColorsArray].reverse()[i % allColorsArray.length]?.hex }} className={`group rounded-2xl border border-border  p-6 transition-colors hover:bg-muted/40 md:p-7`}
           >
             <div className="flex items-start justify-between">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">

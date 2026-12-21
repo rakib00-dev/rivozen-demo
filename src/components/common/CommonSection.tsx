@@ -1,20 +1,19 @@
-import { Reveal, RevealStagger } from "../custom/reveal";
-import { ArrowUpRight } from "lucide-react";
-import React from "react";
+"use client";
 
-const HeadingAlignLeft = "place-items-start text-left";
-const HeadingAlignCenter = "place-items-center text-center";
-const HeadingAlignRight = "place-items-end text-right";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal, RevealStagger } from "../custom/reveal";
+import Link from "next/link";
 
 type HeadingAlignType = "left" | "center" | "right";
 
 const headingAlignClasses: Record<HeadingAlignType, string> = {
-  left: "place-items-start text-left",
-  center: "place-items-center text-center",
-  right: "place-items-end text-right",
+  left: "items-start text-left",
+  center: "items-center text-center",
+  right: "items-end text-right",
 };
 
-interface CommonSection {
+interface CommonSectionProps {
   smallHeading: string;
   bigHeading: string;
   bigHeadingItalic: string;
@@ -25,55 +24,54 @@ interface CommonSection {
   content: React.ReactElement;
 }
 
-// TODO: Have to add for all section type like right side link, section header content position etc.
-
 const CommonSection = ({
   smallHeading = "Small Heading",
   bigHeading = "Here is your big heading",
   bigHeadingItalic = "Italic Part",
   HeadingAlign = "left",
-  paragraph = `Every Rivozen plan is built around quality work, responsive collaboration, and a process that keeps your team moving.`,
+  paragraph = "Every Rivozen plan is built around quality work, responsive collaboration, and a process that keeps your team moving.",
   contentClass,
   arrow = false,
   content,
-}: CommonSection) => {
+}: CommonSectionProps) => {
   return (
-    <section id="work" className="px-4 py-20 md:px-6">
+    <section className="px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="grid place-items-center gap-6">
-          <div className={`grid w-full ${headingAlignClasses[HeadingAlign]}`}>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
+        <Reveal
+          className={`flex flex-wrap items-end justify-between gap-6 ${
+            HeadingAlign === "center" ? "justify-center" : ""
+          }`}
+        >
+          <div
+            className={`flex w-full flex-col ${headingAlignClasses[HeadingAlign]}`}
+          >
+            <p className="text-sm font-medium tracking-wide text-primary-ink">
               {smallHeading}
             </p>
-            <h2 className="mt-3 max-w-2xl text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+            <h2 className="mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               {bigHeading}{" "}
-              <span className="font-serif italic">{bigHeadingItalic}</span>
+              <span className="font-serif italic font-normal text-primary-ink">
+                {bigHeadingItalic}
+              </span>
             </h2>
-
             {paragraph && (
-              <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
                 {paragraph}
               </p>
             )}
           </div>
           {arrow && (
-            <a
-              href="#pricing"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium"
+            <Link
+              href="/pricing"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary-ink"
             >
-              View all projects
-              <ArrowUpRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+              View pricing
+              <ArrowUpRight className="h-4 w-4 text-primary-ink transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           )}
         </Reveal>
 
-        <RevealStagger
-          className={
-            contentClass
-              ? `${contentClass}`
-              : `mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3`
-          }
-        >
+        <RevealStagger className={contentClass ?? "mt-10"}>
           {content}
         </RevealStagger>
       </div>

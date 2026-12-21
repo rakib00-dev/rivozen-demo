@@ -290,7 +290,7 @@ function PriceCards() {
                   Yearly{" "}
                   <span
                     className={
-                      yearly ? "text-secondary-foreground/80" : "text-primary"
+                      yearly ? "text-secondary-foreground/80" : "text-primary-ink"
                     }
                   >
                     -15%
@@ -313,7 +313,7 @@ function PriceCards() {
                     <h3 className="text-lg font-medium">{plan.name}</h3>
 
                     {plan.featured && (
-                      <span className="rounded-full border border-white/50 bg-primary-foreground/15 px-3 py-1 text-xs font-medium">
+                      <span className="rounded-full border border-foreground/20 bg-foreground/10 px-3 py-1 text-xs font-medium">
                         Most popular
                       </span>
                     )}
@@ -382,7 +382,7 @@ function PriceCards() {
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
                             plan.featured
                               ? "text-secondary-foreground"
-                              : "text-primary"
+                              : "text-primary-ink"
                           }`}
                         />
 
@@ -407,7 +407,7 @@ function PriceCards() {
                   onClick={() => {
                     window.location.href = "/book-a-call";
                   }}
-                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-primary-ink underline-offset-4 hover:underline"
                 >
                   Let&apos;s talk about a custom plan.
                 </button>
@@ -422,13 +422,13 @@ function PriceCards() {
       >
         <div className="mx-auto max-w-6xl">
           <Reveal className="text-center">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
+            <p className="text-sm font-medium tracking-wide text-primary-ink">
               Plans & pricing
             </p>
 
             <h2 className="mt-3 text-balance text-4xl font-semibold tracking-tight md:text-5xl">
               Choose the right level of{" "}
-              <span className="font-serif italic text-primary">support.</span>
+              <span className="font-serif italic text-primary-ink">support.</span>
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
@@ -461,7 +461,7 @@ function PriceCards() {
                 Yearly{" "}
                 <span
                   className={
-                    yearly ? "text-secondary-foreground/80" : "text-primary"
+                    yearly ? "text-secondary-foreground/80" : "text-primary-ink"
                   }
                 >
                   -15%
@@ -515,7 +515,8 @@ export default function PricingPage() {
           bigHeadingItalic="to Move Forward"
           paragraph="Every Rivozen package combines practical digital services, clear communication, and flexible support."
           HeadingAlign="left"
-          content={<Cards />}
+          contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
+        content={<Cards />}
         />
 
         {/* HOW IT WORKS */}
@@ -654,7 +655,7 @@ function ComparisonValue({ value }: { value: string | boolean }) {
       <div className="flex items-center justify-center p-5">
         {value ? (
           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10">
-            <Check className="h-4 w-4 text-primary" />
+            <Check className="h-4 w-4 text-primary-ink" />
           </div>
         ) : (
           <span className="text-muted-foreground">—</span>
@@ -749,7 +750,7 @@ const Cards = () => {
         return (
           <RevealItem
             key={item.number}
-            className={`group rounded-2xl border border-border bg-[${allColorsArray[i]?.bgColor}] p-6 transition-colors hover:bg-muted/40 md:p-7`}
+            style={{ backgroundColor: allColorsArray[i % allColorsArray.length]?.hex }} className={`group rounded-2xl border border-border  p-6 transition-colors hover:bg-muted/40 md:p-7`}
           >
             <div className="flex items-start justify-between">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">

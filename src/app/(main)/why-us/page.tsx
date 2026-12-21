@@ -182,7 +182,8 @@ export default function WhyUs() {
           bigHeadingItalic="Rivozen Different?"
           paragraph="We don’t believe in one size fits all solutions. Every business has different goals, challenges, and opportunities so we take the time to understand what matters and build our approach around it."
           HeadingAlign="left"
-          content={<Cards />}
+          contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
+        content={<Cards />}
         />
 
         {/* APPROACH */}
@@ -241,7 +242,7 @@ export default function WhyUs() {
                   className="flex items-center gap-3 rounded-xl border border-border bg-card p-4"
                 >
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <Check className="h-4 w-4 text-primary" />
+                    <Check className="h-4 w-4 text-primary-ink" />
                   </div>
 
                   <span className="text-sm font-medium">{item}</span>
@@ -257,7 +258,8 @@ export default function WhyUs() {
           bigHeading="What Our Clients Say About Working "
           bigHeadingItalic="With Rivozen 👇"
           HeadingAlign="center"
-          content={<ClientsReviewsCards />}
+          contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
+        content={<ClientsReviewsCards />}
         />
 
         {/* CTA */}
@@ -287,7 +289,7 @@ const Cards = () => {
           >
             <div className="flex items-start justify-between">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-                <Icon className="h-5 w-5 text-primary" />
+                <Icon className="h-5 w-5 text-primary-ink" />
               </div>
 
               <span className="text-sm text-muted-foreground">
@@ -337,7 +339,7 @@ const ClientsReviewsCards = () => {
       {testimonials.map((testimonial, i) => (
         <RevealItem key={testimonial.name}>
           <div
-            className={`h-full rounded-2xl border border-border bg-[${allColorsArray[i].bgColor}] p-6`}
+            style={{ backgroundColor: allColorsArray[i % allColorsArray.length]?.hex }} className={`h-full rounded-2xl border border-border  p-6`}
           >
             <div className="flex gap-1">
               {Array.from({ length: 5 }).map((_, index) => (

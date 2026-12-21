@@ -1,73 +1,79 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+"use client";
+
+import React from "react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent font-medium transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-secondary-foreground text-sm h-8 px-2.5 hover:bg-primary/80",
-        // Your custom btn variant with the exact padding, text size, and hover transform
-        btn: "group inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-7 py-3.5 text-xs md:text-base font-medium text-secondary-foreground transition-transform hover:-translate-y-0.5",
-        outline:
-          "border-border bg-background text-sm h-8 px-2.5 hover:bg-muted hover:text-foreground",
-        btn_outline:
-          "inline-flex items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-xs md:text-base font-medium transition-colors hover:bg-secondary",
-        secondary:
-          "bg-secondary text-secondary-foreground text-sm h-8 px-2.5 hover:bg-secondary/80",
-        ghost: "hover:bg-muted hover:text-foreground text-sm h-8 px-2.5",
-        destructive:
-          "bg-destructive/10 text-destructive text-sm h-8 px-2.5 hover:bg-destructive/20",
-        link: "text-primary underline-offset-4 hover:underline text-sm",
-      },
-      size: {
-        default: "",
-        sm: "h-7 px-2 text-xs",
-        lg: "h-10 px-4",
-        icon: "size-8",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-);
+type ButtonVariant =
+  | "default"
+  | "btn"
+  | "outline"
+  | "secondary"
+  | "ghost"
+  | "destructive"
+  | "link";
 
-interface ButtonProps
-  extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {
+type ButtonSize = "default" | "sm" | "lg" | "icon";
+
+const variantClasses: Record<ButtonVariant, string> = {
+  default:
+    "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:brightness-95 active:scale-[0.98]",
+  btn:
+    "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
+  outline:
+    "border border-border bg-card text-foreground hover:border-foreground/25 hover:bg-secondary/70 active:scale-[0.98]",
+  secondary:
+    "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.98]",
+  ghost:
+    "text-foreground hover:bg-secondary/80 active:scale-[0.98]",
+  destructive:
+    "bg-destructive text-white hover:bg-destructive/90 active:scale-[0.98]",
+  link:
+    "text-foreground underline-offset-4 hover:text-primary-ink hover:underline px-0 py-0 h-auto",
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  default: "h-11 px-6 py-2.5 text-sm",
+  sm: "h-9 px-4 py-2 text-xs",
+  lg: "h-12 px-7 py-3 text-base",
+  icon: "h-10 w-10 p-0",
+};
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   href?: string;
 }
 
-function Button({
+export function Button({
   className,
-  href,
   variant = "default",
   size = "default",
+  href,
+  children,
+  type = "button",
   ...props
 }: ButtonProps) {
-  const comp = (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(
-        buttonVariants({
-          variant,
-          size: variant === "btn" ? undefined : size,
-          className,
-        }),
-      )}
-      {...props}
-    />
+  const classes = cn(
+    "group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl font-medium whitespace-nowrap transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:pointer-events-none disabled:opacity-50",
+    variant === "link" ? "" : sizeClasses[size],
+    variantClasses[variant],
+    className,
   );
 
   if (href) {
-    return <Link href={href}>{comp}</Link>;
+    return (
+      <Link href={href} className={classes}>
+        {children}
+      </Link>
+    );
   }
 
-  return comp;
+  return (
+    <button type={type} className={classes} {...props}>
+      {children}
+    </button>
+  );
 }
 
-export { Button, buttonVariants };
+export default Button;

@@ -1,86 +1,113 @@
-'use client'
+"use client";
 
-import { motion, type Variants } from 'framer-motion'
-import type { ReactNode } from 'react'
+import React from "react";
+import { motion, useScroll, useSpring, type HTMLMotionProps } from "framer-motion";
 
-const defaultVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
+export const ease = [0.22, 1, 0.36, 1] as const;
+
+interface RevealProps extends HTMLMotionProps<"div"> {
+  children: React.ReactNode;
+  delay?: number;
+  y?: number;
+  duration?: number;
 }
 
 export function Reveal({
   children,
-  className,
   delay = 0,
-  as = 'div',
-}: {
-  children: ReactNode
-  className?: string
-  delay?: number
-  as?: 'div' | 'section' | 'span' | 'li'
-}) {
-  const MotionTag = motion[as] as typeof motion.div
+  y = 20,
+  duration = 0.55,
+  className,
+  ...props
+}: RevealProps) {
   return (
-    <MotionTag
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration, ease, delay }}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
-      variants={{
-        hidden: { opacity: 0, y: 28 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay },
-        },
-      }}
+      {...props}
     >
       {children}
-    </MotionTag>
-  )
+    </motion.div>
+  );
+}
+
+interface RevealStaggerProps extends HTMLMotionProps<"div"> {
+  children: React.ReactNode;
+  stagger?: number;
 }
 
 export function RevealStagger({
   children,
+  stagger = 0.06,
   className,
-  stagger = 0.08,
-}: {
-  children: ReactNode
-  className?: string
-  stagger?: number
-}) {
+  ...props
+}: RevealStaggerProps) {
   return (
     <motion.div
-      className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
-        visible: { transition: { staggerChildren: stagger } },
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: stagger,
+          },
+        },
       }}
+      className={className}
+      {...props}
     >
       {children}
     </motion.div>
-  )
+  );
+}
+
+interface RevealItemProps extends HTMLMotionProps<"div"> {
+  children: React.ReactNode;
+  y?: number;
 }
 
 export function RevealItem({
   children,
+  y = 18,
   className,
-  as = 'div',
-}: {
-  children: ReactNode
-  className?: string
-  as?: 'div' | 'li' | 'span'
-}) {
-  const MotionTag = motion[as] as typeof motion.div
+  ...props
+}: RevealItemProps) {
   return (
-    <MotionTag className={className} variants={defaultVariants}>
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.5, ease },
+        },
+      }}
+      className={className}
+      {...props}
+    >
       {children}
-    </MotionTag>
-  )
+    </motion.div>
+  );
+}
+
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      style={{ scaleX }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-primary"
+      aria-hidden="true"
+    />
+  );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, X } from "lucide-react";
@@ -66,15 +68,15 @@ import Showing_Google_Search_Console_SEO_Results_2 from "@/public/images/seo/Sho
 
 // paid ads (10)
 import Crypto from "@/public/images/paid_ads/Crypto.webp";
-import food from "@/public/images/paid_ads/food.webp";
+import food from "@/public/images/paid_ads/Food.webp";
 import interview from "@/public/images/paid_ads/interview.webp";
-import realestate from "@/public/images/paid_ads/realestate.webp";
-import sage from "@/public/images/paid_ads/sage.webp";
-import silk from "@/public/images/paid_ads/silk.webp";
+import realestate from "@/public/images/paid_ads/Realestate.webp";
+import sage from "@/public/images/paid_ads/Sage.webp";
+import silk from "@/public/images/paid_ads/Silk.webp";
 import sumbit from "@/public/images/paid_ads/sumbit.webp";
-import tasks from "@/public/images/paid_ads/tasks.webp";
-import victim from "@/public/images/paid_ads/victim.webp";
-import Win from "@/public/images/paid_ads/win.webp";
+import tasks from "@/public/images/paid_ads/Tasks.webp";
+import victim from "@/public/images/paid_ads/Victim.webp";
+import Win from "@/public/images/paid_ads/Win.webp";
 
 const WORK_SAMPLES: WorkSample[] = [
   // design
@@ -467,7 +469,7 @@ export function WorkSampleComponents() {
     <section id="work" className="min-h-screen px-4 py-16 md:px-6 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-sm font-medium tracking-wide text-primary">
+          <p className="text-sm font-medium tracking-wide text-primary-ink">
             Selected work
           </p>
 
@@ -631,7 +633,7 @@ export function WorkSampleComponents() {
               className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-2xl"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-100">
-                <SampleVisual item={activeItem} />
+                <SampleVisual item={activeItem} contain />
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-4 px-1.5 pb-1">

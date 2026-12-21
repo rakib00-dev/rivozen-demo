@@ -1,14 +1,5 @@
-import CommonSection from "@/components/common/CommonSection";
+import { redirect } from "next/navigation";
 
-export default function Packages() {
-  return (
-    <>
-      <CommonSection
-        bigHeading="Bigggg"
-        bigHeadingItalic="iTATIC"
-        smallHeading="Waiting for compleate"
-        content={<>GG</>}
-      />
-    </>
-  );
+export default function PackagePage() {
+  redirect("/pricing");
 }

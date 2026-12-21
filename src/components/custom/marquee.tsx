@@ -12,45 +12,50 @@ const items = [
 
 export function Marquee() {
   return (
-    <section className="border-y border-border py-5">
-      <div className="relative flex overflow-hidden">
-        <div className="flex shrink-0 animate-[marquee_28s_linear_infinite] items-center gap-10 pr-10">
+    <section
+      aria-label="Capabilities marquee"
+      className="marquee-container relative overflow-hidden border-y border-border bg-card/60 py-5 backdrop-blur-sm"
+    >
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent sm:w-28" />
+
+      <div className="flex overflow-hidden">
+        <div className="animate-rivozen-marquee flex shrink-0 items-center gap-10 pr-10">
           {items.concat(items).map((item, i) => (
             <span
-              key={i}
-              className="flex shrink-0 items-center gap-10 text-2xl font-medium tracking-tight text-muted-foreground md:text-3xl"
+              key={`a-${i}`}
+              className="flex shrink-0 items-center gap-10 text-xl font-medium tracking-tight text-foreground/75 md:text-2xl"
             >
-              {item}
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span>{item}</span>
+              <span
+                className="font-serif text-lg italic text-primary-ink/70"
+                aria-hidden="true"
+              >
+                /
+              </span>
             </span>
           ))}
         </div>
         <div
-          aria-hidden
-          className="flex shrink-0 animate-[marquee_28s_linear_infinite] items-center gap-10 pr-10"
+          aria-hidden="true"
+          className="animate-rivozen-marquee flex shrink-0 items-center gap-10 pr-10"
         >
           {items.concat(items).map((item, i) => (
             <span
-              key={i}
-              className="flex shrink-0 items-center gap-10 text-2xl font-medium tracking-tight text-muted-foreground md:text-3xl"
+              key={`b-${i}`}
+              className="flex shrink-0 items-center gap-10 text-xl font-medium tracking-tight text-foreground/75 md:text-2xl"
             >
-              {item}
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span>{item}</span>
+              <span
+                className="font-serif text-lg italic text-primary-ink/70"
+                aria-hidden="true"
+              >
+                /
+              </span>
             </span>
           ))}
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-100%);
-          }
-        }
-      `}</style>
     </section>
   );
 }

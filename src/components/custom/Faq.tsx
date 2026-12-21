@@ -1,9 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import { Reveal, RevealStagger, RevealItem } from "./reveal";
 import CommonFaqSection from "../common/CommonFaqSection";
 
 const faqs = [
@@ -15,7 +11,7 @@ const faqs = [
     question:
       "Do you design and develop websites for ecommerce and local businesses?",
     answer:
-      " Yes. We build websites ranging from business websites and landing pages to full ecommerce stores  including platforms like Shopify. Every website is designed to be modern, responsive, and user-friendly, tailored to your business, audience, and goals.",
+      "Yes. We build websites ranging from business websites and landing pages to full ecommerce stores including platforms like Shopify. Every website is designed to be modern, responsive, and user-friendly, tailored to your business, audience, and goals.",
   },
   {
     question: "Is the initial consultation really free?",
@@ -42,7 +38,7 @@ const faqs = [
   },
   {
     question: "Do you work with businesses in specific locations, or globally?",
-    answer: `Yes. We work with ecommerce brands, local businesses, and growing companies both locally and internationally wherever your business needs digital growth. `,
+    answer: `Yes. We work with ecommerce brands, local businesses, and growing companies both locally and internationally wherever your business needs digital growth.`,
   },
   {
     question: "How do you measure and report results?",
