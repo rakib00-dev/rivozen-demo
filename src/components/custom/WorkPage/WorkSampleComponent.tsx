@@ -78,7 +78,7 @@ import tasks from "@/public/images/paid_ads/Tasks.webp";
 import victim from "@/public/images/paid_ads/Victim.webp";
 import Win from "@/public/images/paid_ads/Win.webp";
 
-const WORK_SAMPLES: WorkSample[] = [
+export const WORK_SAMPLES: WorkSample[] = [
   // design
   {
     id: "northwind",
@@ -246,7 +246,7 @@ const WORK_SAMPLES: WorkSample[] = [
   // web
   {
     id: "slick_design_mordern_website_software_as_a_service",
-    title: "slick design mordern website software as a service",
+    title: "software as a service",
     category: "Web & Tech",
     image: slick_design_mordern_website_software_as_a_service,
   },
@@ -638,9 +638,9 @@ export function WorkSampleComponents() {
 
               <div className="mt-3 flex items-center justify-between gap-4 px-1.5 pb-1">
                 <div>
-                  {/* <h2 className="text-base font-semibold text-foreground">
+                  <h2 className="text-base font-semibold text-foreground">
                     {activeItem.title}
-                  </h2> */}{" "}
+                  </h2>
                   <p className="text-xs text-muted-foreground">
                     {activeItem.category}
                   </p>

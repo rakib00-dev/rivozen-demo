@@ -49,13 +49,13 @@ const projects = [
   },
 ];
 
-const categories = [
-  "All",
-  "Brand Identity",
-  "Web & Product",
-  "Social & Content",
-  "Illustration",
-];
+// const categories = [
+//   "All",
+//   "Brand Identity",
+//   "Web & Product",
+//   "Social & Content",
+//   "Illustration",
+// ];
 
 const moreProjects = [
   {
