@@ -93,7 +93,6 @@ export function Work() {
   );
 
   console.log(projects);
-
   return (
     <section id="work" className="px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">

@@ -15,6 +15,7 @@ interface TwoSideCommonSectionProps {
   secondaryBtn?: string;
   secondaryBtnLink?: string;
   Children?: React.ReactNode;
+  imgSrc: any;
   ChildrenLeft?: React.ReactNode;
 }
 
@@ -24,6 +25,7 @@ export default function TwoSideCommonSection({
   bigHeadingItalic = "every screen",
   paragraph = "Tell us a little about what you're building, what you need, and where you want to go.",
   Children,
+  imgSrc,
   ChildrenLeft,
 }: TwoSideCommonSectionProps) {
   return (
@@ -53,7 +55,7 @@ export default function TwoSideCommonSection({
               {Children ?? (
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_50px_-28px_rgba(14,17,22,0.2)]">
                   <Image
-                    src={media.workBrand}
+                    src={imgSrc}
                     alt="RivoZen work showcase"
                     fill
                     className="object-cover"

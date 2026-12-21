@@ -22,6 +22,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Stats } from "@/components/custom/stats";
 import CommonCta from "@/components/common/CommonCta";
+import twoSideCommonImg from "@/public/images/web/Landing_page_for_Area_rental_platform.jpg";
+import ServicesSelectedWork from "@/components/custom/services/website/ServicesSelectedWork";
 
 export default function WebDesignPage() {
   return (
@@ -32,6 +34,7 @@ export default function WebDesignPage() {
         bigHeading="Web Design & Development That Makes Your First Impression Count"
         bigHeadingItalic="on Every Screen"
         paragraph="RivoZen designs and builds fast, mobile-first, SEO-ready websites for ecommerce brands and local businesses. Whether you need a Shopify store, a WordPress site, or a custom Next.js build, we create a digital storefront that looks sharp on every device and turns visitors into customers."
+        imgSrc={twoSideCommonImg}
       />
       {/* cards section */}
       <CommonSection
@@ -44,95 +47,7 @@ export default function WebDesignPage() {
         content={<Cards />}
       />
       {/* Selected Work */}
-      <section className="px-4 py-20 md:px-6 md:py-28 ">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-10 md:p-14">
-          <Reveal className="grid w-full">
-            <div className="grid place-items-center text-center">
-              <p className="text-sm font-medium tracking-wide text-primary-ink">
-                {`Results that speaks`}
-              </p>
-
-              <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl w-[60%]">
-                A trusted creative partner for
-                <span className="font-serif italic">{"growing brands"}</span>
-              </h2>
-            </div>
-            <div className="border-b mb-10">
-              <Stats />
-            </div>
-          </Reveal>
-          <Reveal>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <p className="text-sm font-medium tracking-wide text-primary-ink">
-                  Selected work
-                </p>
-
-                <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-                  See the work
-                  <span className="font-serif italic"> in action.</span>
-                </h2>
-              </div>
-              <Button variant={"link"} href="/work">
-                See More{" "}
-                <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
-              </Button>
-            </div>
-          </Reveal>
-
-          <RevealStagger className="mt-10 grid gap-5 md:grid-cols-2">
-            <RevealItem>
-              <Link href="/work" className="group block">
-                <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
-                  <Image
-                    src="/work_brand.png"
-                    alt="Northwind brand identity"
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="mt-4 flex items-center justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold">Northwind</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Brand Identity
-                    </p>
-                  </div>
-
-                  <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
-                </div>
-              </Link>
-            </RevealItem>
-
-            <RevealItem>
-              <Link href="/work" className="group block">
-                <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-border">
-                  <Image
-                    src="/work_web.png"
-                    alt="Flowstate web design"
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="mt-4 flex items-center justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold">Flowstate</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Web & Product
-                    </p>
-                  </div>
-
-                  <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
-                </div>
-              </Link>
-            </RevealItem>
-          </RevealStagger>
-        </div>
-      </section>
+      <ServicesSelectedWork />
       {/* Process Section */}
       <CommonProcessSection
         smallHeading="OUR WEB DESIGN PROCESS"
@@ -265,7 +180,10 @@ const ClientsReviewsCards = () => {
       {testimonials.map((testimonial, i) => (
         <RevealItem key={testimonial.name}>
           <div
-            style={{ backgroundColor: allColorsArray[i % allColorsArray.length]?.hex }} className="flex h-full flex-col justify-between rounded-2xl border border-black/6 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-26px_rgba(14,17,22,0.16)] md:p-7"
+            style={{
+              backgroundColor: allColorsArray[i % allColorsArray.length]?.hex,
+            }}
+            className="flex h-full flex-col justify-between rounded-2xl border border-black/6 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-26px_rgba(14,17,22,0.16)] md:p-7"
           >
             <div className="flex gap-1">
               {Array.from({ length: 5 }).map((_, index) => (
