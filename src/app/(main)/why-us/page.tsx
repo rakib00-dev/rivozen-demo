@@ -183,7 +183,7 @@ export default function WhyUs() {
           paragraph="We don’t believe in one size fits all solutions. Every business has different goals, challenges, and opportunities so we take the time to understand what matters and build our approach around it."
           HeadingAlign="left"
           contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
-        content={<Cards />}
+          content={<Cards />}
         />
 
         {/* APPROACH */}
@@ -223,6 +223,7 @@ export default function WhyUs() {
 
         {/* EXPECTATIONS */}
         <TwoSideCommonSection
+          imgSrcStatus={false}
           smallHeading="What you can expect"
           bigHeading="What You Can Expect"
           bigHeadingItalic="From Rivozen"
@@ -259,7 +260,7 @@ export default function WhyUs() {
           bigHeadingItalic="With Rivozen 👇"
           HeadingAlign="center"
           contentClass="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6"
-        content={<ClientsReviewsCards />}
+          content={<ClientsReviewsCards />}
         />
 
         {/* CTA */}
@@ -339,7 +340,10 @@ const ClientsReviewsCards = () => {
       {testimonials.map((testimonial, i) => (
         <RevealItem key={testimonial.name}>
           <div
-            style={{ backgroundColor: allColorsArray[i % allColorsArray.length]?.hex }} className={`h-full rounded-2xl border border-border  p-6`}
+            style={{
+              backgroundColor: allColorsArray[i % allColorsArray.length]?.hex,
+            }}
+            className={`h-full rounded-2xl border border-border  p-6`}
           >
             <div className="flex gap-1">
               {Array.from({ length: 5 }).map((_, index) => (
